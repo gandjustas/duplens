@@ -18,6 +18,13 @@ For a private repository the policy is valid for seven days and becomes permanen
 1. Raise `Version` in `Directory.Build.props`, describe the changes in `CHANGELOG.md` and in `PackageReleaseNotes`. Only the current version stays there.
 2. Update `THIRD-PARTY-NOTICES.txt` if the dependencies changed.
 3. Push the commit to `main`, wait for the check and create the tag `v<version>`.
-4. On the Actions tab run `publish`, selecting this tag. A run from a branch or from another tag stops before publishing.
+4. On the Actions tab run `publish`, selecting this tag. A run from a branch or from another tag stops before publishing. Before publishing the workflow runs the tests, checks DupLens with itself and tries the package on an example.
+
+To try a package on your machine:
+
+```bash
+dotnet pack src/DupLens.Cli -c Release
+bash tests/Package/check.sh artifacts <version>
+```
 
 A version number on nuget.org is taken forever: a published package can be hidden from search but cannot be replaced.

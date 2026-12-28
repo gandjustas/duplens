@@ -39,13 +39,14 @@ jobs:
       - name: Test
         run: dotnet test --solution DupLens.slnx -c Release --no-build
 
+      - name: Check DupLens with itself
+        run: dotnet run --project src/DupLens.Cli -c Release --no-build -- ci
+
       - name: Pack
         run: dotnet pack src/DupLens.Cli -c Release --no-build
 
-      - name: Try the package
-        run: |
-          dotnet tool install DupLens --tool-path "$RUNNER_TEMP/tool" --add-source ./artifacts --version ${{ steps.version.outputs.version }}
-          "$RUNNER_TEMP/tool/duplens" tests/corpus/SampleCorp/SampleCorp.slnx --no-cache --out "$RUNNER_TEMP/report"
+      - name: Check the example with the packed tool
+        run: bash tests/Package/check.sh artifacts ${{ steps.version.outputs.version }}
 
       - name: Log in to nuget.org
         id: login
