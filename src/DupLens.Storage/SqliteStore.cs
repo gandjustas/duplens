@@ -8,10 +8,11 @@ public abstract class SqliteStore : IDisposable
 {
     protected SqliteConnection Db { get; }
 
-    protected SqliteStore(string dbPath)
+    /// <param name="dbPath">Null keeps the data in memory until the store is disposed.</param>
+    protected SqliteStore(string? dbPath)
     {
-        Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(dbPath))!);
-        Db = new SqliteConnection($"Data Source={dbPath}");
+        if (dbPath is not null) Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(dbPath))!);
+        Db = new SqliteConnection(new SqliteConnectionStringBuilder { DataSource = dbPath ?? ":memory:" }.ConnectionString);
         Db.Open();
         Exec("PRAGMA journal_mode=WAL;");
     }

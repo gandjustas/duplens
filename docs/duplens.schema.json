@@ -165,7 +165,7 @@
       "type": "string"
     },
     "noCache": {
-      "description": "Do not use the index",
+      "description": "Neither read nor write the index, vectors of the semantic search included",
       "type": "boolean",
       "default": false
     },

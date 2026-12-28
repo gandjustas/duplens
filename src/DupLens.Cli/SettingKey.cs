@@ -20,6 +20,9 @@ public sealed record SettingKey(string Name, Type Type)
 
     public static SettingKey? Find(string name) => All.FirstOrDefault(k => k.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
 
+    /// <summary>"ci" and "detection".</summary>
+    public static bool IsSection(string name) => All.Any(k => k.Name.StartsWith(name + ":", StringComparison.OrdinalIgnoreCase));
+
     /// <summary>The closest key for a misspelled one.</summary>
     public static SettingKey? Suggest(string name) =>
         All.Select(key => (key, distance: Distance(name.ToUpperInvariant(), key.Name.ToUpperInvariant())))

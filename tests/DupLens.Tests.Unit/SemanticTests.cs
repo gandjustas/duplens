@@ -294,6 +294,18 @@ public sealed class SemanticTests : IDisposable
     }
 
     [Test]
+    public async Task VectorCache_WithoutAFile_LivesInMemory()
+    {
+        using (var cache = new VectorCache(null))
+        {
+            cache.Put("a", "m", [1, 2]);
+            await Assert.That(cache.TryGet("a", "m")!.SequenceEqual([1f, 2f])).IsTrue();
+        }
+        using var next = new VectorCache(null);
+        await Assert.That(next.TryGet("a", "m")).IsNull();
+    }
+
+    [Test]
     public async Task VectorCache_LoadsOnlyWhatIsAsked()
     {
         using var cache = new VectorCache(_db);

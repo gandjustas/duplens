@@ -74,8 +74,21 @@ internal static class GitHook
         if (!rest.StartsWith("#!", StringComparison.Ordinal)) return block + rest; // git runs such a hook with sh
         int end = rest.IndexOf('\n', StringComparison.Ordinal);
         string first = end < 0 ? rest + "\n" : rest[..(end + 1)];
-        return first.TrimEnd().EndsWith("sh", StringComparison.Ordinal) || first.Contains("sh ", StringComparison.Ordinal)
+        return Interpreter(first) is "sh" or "bash" or "dash" or "ash" or "ksh" or "zsh"
             ? first + block + (end < 0 ? "" : rest[(end + 1)..]) : null;
+    }
+
+    /// <summary>"bash" for "#!/bin/bash -e" and for "#!/usr/bin/env -S bash -e".</summary>
+    private static string? Interpreter(string shebang)
+    {
+        var words = shebang[2..].Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(NameOf).ToList();
+        return words.FirstOrDefault() == "env" ? words.Skip(1).FirstOrDefault(w => !w.StartsWith('-') && !w.Contains('=', StringComparison.Ordinal)) : words.FirstOrDefault();
+
+        static string NameOf(string word)
+        {
+            string name = word[(word.LastIndexOfAny(['/', '\\']) + 1)..];
+            return name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) ? name[..^4] : name;
+        }
     }
 
     /// <summary>The hook without the block; null when nothing else is in it.</summary>

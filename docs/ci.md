@@ -27,7 +27,7 @@ Nothing else fails the build by default:
 - a part of the solution that was not loaded, unless `--strict-load` is given;
 - baseline entries that are no longer in the code. The output advises to record it again.
 
-If no project was analyzed at all, the result is code 3 and not a green build.
+If no project was analyzed at all, the result is code 3 and not a green build. If the projects have no methods to check, for example because of a too wide `exclude`, the output warns about it.
 
 | Code | Meaning |
 |---|---|
@@ -90,7 +90,7 @@ Inside a family of similar methods every set of exact copies is compared separat
 duplens ci install-hook
 ```
 
-The command adds a block to the pre-commit hook of git. An existing hook stays, a repeated run updates the block, `--remove` takes it away. If `duplens` is not installed on a machine, the hook prints a hint and lets the commit pass. A local tool from `dotnet-tools.json` works as well.
+The command adds a block to the pre-commit hook of git. An existing shell hook stays, and a hook in another language is not changed. A repeated run updates the block, `--remove` takes it away. If `duplens` is not installed on a machine, the hook prints a hint and lets the commit pass. A local tool from `dotnet-tools.json` works as well.
 
 - Files of the working folder are checked, not only those staged for the commit.
 - The first run is cold and may take minutes.

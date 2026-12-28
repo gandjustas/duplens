@@ -58,7 +58,7 @@ The name is `DUPLENS_` and the key in capitals, sections are separated by two un
 | `baseline` | `--baseline` |  | Known copies to compare with: a file of duplens ci baseline or an earlier JSON report. duplens ci takes duplens.baseline.json next to the solution by default |
 | `out` | `--out` |  | Folder for report files. Default: .duplens/report next to the solution |
 | `index` | `--index` |  | Path of the index. Default: .duplens/index.db next to the solution |
-| `noCache` | `--no-cache` | `false` | Do not use the index |
+| `noCache` | `--no-cache` | `false` | Neither read nor write the index, vectors of the semantic search included |
 | `strictLoad` | `--strict-load` | `false` | Exit code 2 when a part of the solution was not loaded |
 | `verbose` | `--verbose` | `false` | Show load diagnostics and details of errors |
 

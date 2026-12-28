@@ -58,7 +58,7 @@ duplens config
 | `baseline` | `--baseline` |  | Известные копии для сравнения: файл duplens ci baseline или прежний отчёт JSON. duplens ci по умолчанию берёт duplens.baseline.json рядом с решением |
 | `out` | `--out` |  | Папка для файлов отчётов. По умолчанию .duplens/report рядом с решением |
 | `index` | `--index` |  | Путь к индексу. По умолчанию .duplens/index.db рядом с решением |
-| `noCache` | `--no-cache` | `false` | Не использовать индекс |
+| `noCache` | `--no-cache` | `false` | Не читать и не записывать индекс, в том числе векторы для поиска по смыслу |
 | `strictLoad` | `--strict-load` | `false` | Код возврата 2, если часть решения не загрузилась |
 | `verbose` | `--verbose` | `false` | Показать подробности загрузки и ошибок |
 

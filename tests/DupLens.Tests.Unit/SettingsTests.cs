@@ -152,6 +152,50 @@ public sealed class SettingsTests : IDisposable
         await Assert.That(Problem()).Contains(File_("duplens.json"));
     }
 
+    /// <summary>The JSON provider would take the values of an object for a list: everything excluded, and the check is green.</summary>
+    [Test]
+    [Arguments("""{ "exclude": { "typo": "**/*.cs" } }""", "exclude must be a list")]
+    [Arguments("""{ "exclude": { "0": "**/*.cs" } }""", "exclude must be a list")]
+    [Arguments("""{ "exclude": {} }""", "exclude must be a list")]
+    [Arguments("""{ "projects": [["Core"]] }""", "projects must be a list")]
+    [Arguments("""{ "format": ["text", null] }""", "format must be a list")]
+    [Arguments("""{ "minTokens": {} }""", "minTokens must be a single value")]
+    [Arguments("""{ "minTokens": [40] }""", "minTokens must be a single value")]
+    [Arguments("""{ "CI": { "format": { "a": "text" } } }""", "ci.format must be a list")]
+    [Arguments("""{ "ci": "new" }""", "ci must be a section")]
+    [Arguments("""{ "ci": ["new"] }""", "ci must be a section")]
+    public async Task WrongStructure_IsAnErrorOnce(string json, string problem)
+    {
+        Config(json);
+        await Assert.That(Problem()).Contains("duplens.json: " + problem);
+        await Assert.That(Problem().Split('\n').Length).IsEqualTo(1);
+        await Assert.That(await CliApp.RunAsync(["config", _dir])).IsEqualTo(CliApp.Failed);
+    }
+
+    [Test]
+    public async Task VariableOfAListItem_NeedsANumber()
+    {
+        Variable("DUPLENS_EXCLUDE__TYPO", "**/*.cs");
+        await Assert.That(Resolve().Options.Excludes ?? []).IsEmpty();
+        await Assert.That(Resolve().Notices.Single()).Contains("DUPLENS_EXCLUDE__TYPO");
+        Variable("DUPLENS_EXCLUDE__0", "a");
+        await Assert.That(Resolve().Options.Excludes!.SequenceEqual(["a"])).IsTrue();
+    }
+
+    [Test]
+    [Arguments("#!/bin/sh", true)]
+    [Arguments("#! /bin/bash -e", true)]
+    [Arguments("#!/usr/bin/env -S LANG=C zsh -e", true)]
+    [Arguments("#!C:/Program/bin/bash.exe", true)]
+    [Arguments("#!/usr/bin/env pwsh", false)]
+    [Arguments("#!/usr/bin/pwsh -NoProfile", false)]
+    [Arguments("#!/usr/bin/fish", false)]
+    [Arguments("#!/usr/bin/env fish --private", false)]
+    [Arguments("#!/usr/bin/env python3", false)]
+    [Arguments("#!/usr/bin/env", false)]
+    public async Task Hook_IsChangedOnlyForAShell(string first, bool isShell) =>
+        await Assert.That(GitHook.With(first + "\necho 1\n", "BLOCK\n")).IsEqualTo(isShell ? first + "\nBLOCK\necho 1\n" : null);
+
     [Test]
     [Arguments("--tests", "1")]
     [Arguments("--loader", "magic")]

@@ -43,7 +43,7 @@
   <data name="Option_CiMinStatements" xml:space="preserve"><value>Копия, где инструкций меньше, не роняет сборку</value></data>
   <data name="Option_Loader" xml:space="preserve"><value>Как загружать решение: auto | msbuild | buildalyzer</value></data>
   <data name="Option_Index" xml:space="preserve"><value>Путь к индексу. По умолчанию .duplens/index.db рядом с решением</value></data>
-  <data name="Option_NoCache" xml:space="preserve"><value>Не использовать индекс</value></data>
+  <data name="Option_NoCache" xml:space="preserve"><value>Не читать и не записывать индекс, в том числе векторы для поиска по смыслу</value></data>
   <data name="Option_Semantic" xml:space="preserve"><value>Искать также код с одинаковым смыслом, через локальную модель Ollama</value></data>
   <data name="Option_OllamaUrl" xml:space="preserve"><value>Адрес Ollama</value></data>
   <data name="Option_Model" xml:space="preserve"><value>Модель эмбеддингов</value></data>
@@ -57,8 +57,11 @@
   <data name="Config_Unknown" xml:space="preserve"><value>{1}: неизвестная настройка '{0}'.{2}</value></data>
   <data name="Config_UnknownVariable" xml:space="preserve"><value>Переменная {0} ничего не задаёт.{1}</value></data>
   <data name="Config_DidYouMean" xml:space="preserve"><value> Возможно, {0}?</value></data>
-  <data name="Config_WrongType" xml:space="preserve"><value>{3}: {0}: нужно значение вида {2}, указано '{1}'.</value></data>
+  <data name="Config_WrongType" xml:space="preserve"><value>{3}: {0}: ожидается {2}, указано '{1}'.</value></data>
   <data name="Config_Number" xml:space="preserve"><value>число</value></data>
+  <data name="Config_List" xml:space="preserve"><value>список ["…", "…"]</value></data>
+  <data name="Config_Single" xml:space="preserve"><value>одно значение</value></data>
+  <data name="Config_Section" xml:space="preserve"><value>раздел {…}</value></data>
   <data name="Config_Unreadable" xml:space="preserve"><value>Не удалось прочитать настройки {0}. {1}</value></data>
   <data name="Config_NoFolder" xml:space="preserve"><value>Папка не найдена: {0}</value></data>
   <data name="Config_Created" xml:space="preserve"><value>Создан {0} с настройками по умолчанию.</value></data>
@@ -69,6 +72,7 @@
   <data name="Ci_BaselineDiffers" xml:space="preserve"><value>Baseline записан версией DupLens {0} или с другими настройками. Если старые копии показаны как новые, запишите его заново: duplens ci baseline.</value></data>
   <data name="Ci_BaselineGone" xml:space="preserve"><value>Известных групп, которых больше нет в коде: {0}. Запишите baseline заново, чтобы они не вернулись: duplens ci baseline.</value></data>
   <data name="Ci_BaselineSaved" xml:space="preserve"><value>Записан {0}, групп: {1}. Закоммитьте этот файл.</value></data>
+  <data name="Ci_NoMethods" xml:space="preserve"><value>Предупреждение: не найдено ни одного метода, проверять было нечего. Если код в решении есть, посмотрите настройки exclude, projects и tests.</value></data>
   <data name="Ci_NothingRead" xml:space="preserve"><value>Не разобран ни один проект, проверять нечего.</value></data>
   <data name="Ci_Finding" xml:space="preserve"><value>{0}: методов {1}, до {2} токенов</value></data>
   <data name="Ci_ColumnFinding" xml:space="preserve"><value>Находка</value></data>

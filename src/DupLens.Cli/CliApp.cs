@@ -129,7 +129,7 @@ public static class CliApp
         if (!options.Semantic) return await new Scanner(source).RunAsync(options, ct);
 
         using var embedder = new OllamaEmbedder(options.OllamaUrl, options.Model, options.Dims);
-        using var vectors = new VectorCache(settings.IndexPath);
+        using var vectors = new VectorCache(settings.NoCache ? null : settings.IndexPath);
         return await new Scanner(source, new SemanticStage(embedder, vectors)).RunAsync(options, ct);
     }
 

@@ -9,7 +9,8 @@ namespace DupLens.Embeddings;
 /// SQLite plumbing comes from the shared SqliteStore base.</summary>
 public sealed class VectorCache : SqliteStore
 {
-    public VectorCache(string dbPath) : base(dbPath)
+    /// <param name="dbPath">Null keeps the vectors only for this run.</param>
+    public VectorCache(string? dbPath) : base(dbPath)
     {
         Exec("""
             CREATE TABLE IF NOT EXISTS embeddings(

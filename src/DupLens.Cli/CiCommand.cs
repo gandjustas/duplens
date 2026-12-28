@@ -75,7 +75,9 @@ internal static class CiCommand
     {
         var result = await CliApp.RunScannerAsync(settings, ct) with { IsGate = true };
         // Green only because nothing was read is worse than red.
-        return result.ProjectsAnalyzed > 0 ? result : throw new InvalidOperationException(string.Join(' ', [Strings.Ci_NothingRead, .. ReportMessages.Of(result)]));
+        if (result.ProjectsAnalyzed == 0) throw new InvalidOperationException(string.Join(' ', [Strings.Ci_NothingRead, .. ReportMessages.Of(result)]));
+        if (result.UnitsAnalyzed == 0) CliApp.Notify([Strings.Ci_NoMethods]); // a new project may have none yet
+        return result;
     }
 
     /// <summary>Settings that change what is found. With other ones the baseline may miss copies or know extra ones.</summary>

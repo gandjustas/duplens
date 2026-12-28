@@ -65,6 +65,26 @@ public sealed class CiCommandTests : IDisposable
         await Assert.That(await CiAsync(_corpus.Solution, "--project", "Nothing*")).IsEqualTo(CliApp.Failed);
 
     [Test]
+    public async Task EverythingExcluded_IsNamed_AndAWrongListIsAFailure()
+    {
+        _corpus.Write("duplens.json", """{ "exclude": { "typo": "**/*.cs" } }""");
+        await Assert.That(await CiAsync(_corpus.Solution)).IsEqualTo(CliApp.Failed);
+        _corpus.Write("duplens.json", """{ "exclude": ["**/*.cs"] }""");
+        await Assert.That(await CiAsync(_corpus.Solution)).IsEqualTo(CliApp.Clean);
+    }
+
+    [Test]
+    public async Task IndexPath_MayHaveAnyCharacters_AndNoCacheLeavesNoFile()
+    {
+        string index = _corpus.File("a;b = 'c'/index.db");
+        await Assert.That(await CliApp.RunAsync([_corpus.Solution, "--format", "json", "--index", index])).IsEqualTo(CliApp.Clean);
+        await Assert.That(File.Exists(index)).IsTrue();
+        string unused = _corpus.File("unused.db");
+        await Assert.That(await CliApp.RunAsync([_corpus.Solution, "--format", "json", "--index", unused, "--no-cache", "--semantic", "--ollama-url", "http://127.0.0.1:1"])).IsEqualTo(CliApp.Clean);
+        await Assert.That(File.Exists(unused)).IsFalse();
+    }
+
+    [Test]
     public async Task SolutionFilter_ChecksOnlyItsProjects()
     {
         _corpus.Write("Core.slnf", """{ "solution": { "path": "SampleCorp.slnx", "projects": [ "src\\SampleCorp.Core\\SampleCorp.Core.csproj" ] } }""");
@@ -94,8 +114,9 @@ public sealed class CiCommandTests : IDisposable
         await CiAsync("install-hook", Root, "--remove");
         await Assert.That(await File.ReadAllTextAsync(hook)).IsEqualTo(foreign);
 
-        await File.WriteAllTextAsync(hook, "#!/usr/bin/env python3\nprint()\n");
+        await File.WriteAllTextAsync(hook, "#!/usr/bin/env pwsh\nWrite-Host 1\n");
         await Assert.That(await CiAsync("install-hook", Root)).IsEqualTo(CliApp.Failed);
+        await Assert.That(await File.ReadAllTextAsync(hook)).IsEqualTo("#!/usr/bin/env pwsh\nWrite-Host 1\n");
         await GitAsync("config", "core.hooksPath", Path.GetTempPath());
         await Assert.That(await CiAsync("install-hook", Root)).IsEqualTo(CliApp.Failed);
     }

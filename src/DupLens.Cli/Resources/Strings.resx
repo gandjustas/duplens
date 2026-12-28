@@ -43,7 +43,7 @@
   <data name="Option_CiMinStatements" xml:space="preserve"><value>A copy with fewer statements does not fail the build</value></data>
   <data name="Option_Loader" xml:space="preserve"><value>How to load the solution: auto | msbuild | buildalyzer</value></data>
   <data name="Option_Index" xml:space="preserve"><value>Path of the index. Default: .duplens/index.db next to the solution</value></data>
-  <data name="Option_NoCache" xml:space="preserve"><value>Do not use the index</value></data>
+  <data name="Option_NoCache" xml:space="preserve"><value>Neither read nor write the index, vectors of the semantic search included</value></data>
   <data name="Option_Semantic" xml:space="preserve"><value>Also search for code with the same meaning, with a local Ollama model</value></data>
   <data name="Option_OllamaUrl" xml:space="preserve"><value>Address of Ollama</value></data>
   <data name="Option_Model" xml:space="preserve"><value>Embedding model</value></data>
@@ -59,6 +59,9 @@
   <data name="Config_DidYouMean" xml:space="preserve"><value> Did you mean {0}?</value></data>
   <data name="Config_WrongType" xml:space="preserve"><value>{3}: {0} must be {2}, got '{1}'.</value></data>
   <data name="Config_Number" xml:space="preserve"><value>a number</value></data>
+  <data name="Config_List" xml:space="preserve"><value>a list ["…", "…"]</value></data>
+  <data name="Config_Single" xml:space="preserve"><value>a single value</value></data>
+  <data name="Config_Section" xml:space="preserve"><value>a section {…}</value></data>
   <data name="Config_Unreadable" xml:space="preserve"><value>Cannot read the settings {0}. {1}</value></data>
   <data name="Config_NoFolder" xml:space="preserve"><value>Folder not found: {0}</value></data>
   <data name="Config_Created" xml:space="preserve"><value>Created {0} with the default settings.</value></data>
@@ -69,6 +72,7 @@
   <data name="Ci_BaselineDiffers" xml:space="preserve"><value>The baseline was recorded by DupLens {0} or with other settings. If old copies are reported as new, record it again: duplens ci baseline.</value></data>
   <data name="Ci_BaselineGone" xml:space="preserve"><value>Known groups that are no longer in the code: {0}. Record the baseline again so that they do not return: duplens ci baseline.</value></data>
   <data name="Ci_BaselineSaved" xml:space="preserve"><value>Saved {0}, groups: {1}. Commit this file.</value></data>
+  <data name="Ci_NoMethods" xml:space="preserve"><value>Warning: no methods were found, so nothing was checked. If the solution has code, look at exclude, projects and tests in the settings.</value></data>
   <data name="Ci_NothingRead" xml:space="preserve"><value>No project was analyzed, so there is nothing to check.</value></data>
   <data name="Ci_Finding" xml:space="preserve"><value>{0}: methods {1}, up to {2} tokens</value></data>
   <data name="Ci_ColumnFinding" xml:space="preserve"><value>Finding</value></data>
