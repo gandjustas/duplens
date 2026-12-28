@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cancelled" xml:space="preserve"><value>Отменено.</value></data>
+  <data name="T4_Counters" xml:space="preserve"><value>T4: пар {0}, принято {1}; без пары по структуре и API {2}, cos-кандидат {3}, cos-гейт {4}, struct/api {5}, minStruct {6}, api-disjoint {7}, поведение {8}, без вектора {9}</value></data>
+  <data name="T4_Example" xml:space="preserve"><value>T4, пример: {0}</value></data>
+  <data name="Error" xml:space="preserve"><value>Ошибка: {0}</value></data>
+  <data name="Warning" xml:space="preserve"><value>Внимание: {0}</value></data>
+  <data name="Command_Root" xml:space="preserve"><value>Находит дублирование кода C# в решении или проекте. Без параметров показывает эту справку, "duplens ." проверяет текущую папку.</value></data>
+  <data name="Command_Ci" xml:space="preserve"><value>Проверка для CI: завершается с кодом 1, если в основном коде появились новые точные копии</value></data>
+  <data name="Command_CiBaseline" xml:space="preserve"><value>Записать нынешние копии, чтобы duplens ci падал только на новых</value></data>
+  <data name="Command_CiHook" xml:space="preserve"><value>Запускать duplens ci перед каждым коммитом (git pre-commit hook)</value></data>
+  <data name="Command_Config" xml:space="preserve"><value>Создать duplens.json или проверить его и показать действующие настройки</value></data>
+  <data name="Command_Cache" xml:space="preserve"><value>Посмотреть или очистить локальный индекс</value></data>
+  <data name="Command_CacheStats" xml:space="preserve"><value>Показать размер индекса</value></data>
+  <data name="Command_CacheClear" xml:space="preserve"><value>Удалить сохранённые методы (векторы остаются)</value></data>
+  <data name="Cache_Stats" xml:space="preserve"><value>Индекс: методов {0}, {1:F0} КБ</value></data>
+  <data name="Cache_Cleared" xml:space="preserve"><value>Индекс очищен.</value></data>
+  <data name="Cache_NoIndex" xml:space="preserve"><value>Нет индекса {0}</value></data>
+  <data name="Option_Path" xml:space="preserve"><value>Решение (.sln, .slnx, .slnf), проект (.csproj) или папка, где есть ровно один такой файл. По умолчанию текущая папка</value></data>
+  <data name="Option_CachePath" xml:space="preserve"><value>Решение, проект или папка, чей индекс нужен</value></data>
+  <data name="Option_CacheIndex" xml:space="preserve"><value>Путь к индексу вместо индекса решения</value></data>
+  <data name="Option_ConfigPath" xml:space="preserve"><value>Папка решения</value></data>
+  <data name="Option_Lang" xml:space="preserve"><value>Язык сообщений и отчётов: en | ru. По умолчанию язык системы</value></data>
+  <data name="Option_Tests" xml:space="preserve"><value>Проекты тестов: exclude (не проверять) | separate (сравнивать между собой) | include (сравнивать со всем)</value></data>
+  <data name="Option_NoTests" xml:space="preserve"><value>То же, что --tests exclude</value></data>
+  <data name="Option_Project" xml:space="preserve"><value>Проверять только проекты по этим маскам (имя или путь)</value></data>
+  <data name="Option_Exclude" xml:space="preserve"><value>Маски файлов, которые не проверять, кроме obj, bin и сгенерированного кода</value></data>
+  <data name="Option_Format" xml:space="preserve"><value>Отчёты через запятую: text | console | html | json | sarif</value></data>
+  <data name="Option_Out" xml:space="preserve"><value>Папка для файлов отчётов. По умолчанию .duplens/report рядом с решением</value></data>
+  <data name="Option_Informational" xml:space="preserve"><value>Находки, где рефакторинг не нужен: summary (только числа) | full</value></data>
+  <data name="Option_JsonDetails" xml:space="preserve"><value>Добавить в отчёт JSON токены и отпечатки каждого метода</value></data>
+  <data name="Option_FailOn" xml:space="preserve"><value>Что даёт код возврата 1: none | actionable (новые точные копии) | new (новые и выросшие группы похожего кода) | any</value></data>
+  <data name="Option_Baseline" xml:space="preserve"><value>Известные копии для сравнения: файл duplens ci baseline или прежний отчёт JSON. duplens ci по умолчанию берёт duplens.baseline.json рядом с решением</value></data>
+  <data name="Option_StrictLoad" xml:space="preserve"><value>Код возврата 2, если часть решения не загрузилась</value></data>
+  <data name="Option_Profile" xml:space="preserve"><value>Насколько похожими должны быть изменённые копии: strict | default | lenient</value></data>
+  <data name="Option_MinTokens" xml:space="preserve"><value>Пропускать методы короче стольких токенов, если в них мало инструкций</value></data>
+  <data name="Option_MinStatements" xml:space="preserve"><value>Число инструкций, с которого короткий метод тоже проверяется</value></data>
+  <data name="Option_CiMinTokens" xml:space="preserve"><value>Копия короче стольких токенов не роняет сборку</value></data>
+  <data name="Option_CiMinStatements" xml:space="preserve"><value>Копия, где инструкций меньше, не роняет сборку</value></data>
+  <data name="Option_Loader" xml:space="preserve"><value>Как загружать решение: auto | msbuild | buildalyzer</value></data>
+  <data name="Option_Index" xml:space="preserve"><value>Путь к индексу. По умолчанию .duplens/index.db рядом с решением</value></data>
+  <data name="Option_NoCache" xml:space="preserve"><value>Не использовать индекс</value></data>
+  <data name="Option_Semantic" xml:space="preserve"><value>Искать также код с одинаковым смыслом, через локальную модель Ollama</value></data>
+  <data name="Option_OllamaUrl" xml:space="preserve"><value>Адрес Ollama</value></data>
+  <data name="Option_Model" xml:space="preserve"><value>Модель эмбеддингов</value></data>
+  <data name="Option_Dims" xml:space="preserve"><value>Длина векторов</value></data>
+  <data name="Option_EmbedScope" xml:space="preserve"><value>Методы для поиска по смыслу: unclustered (без найденных копий) | all</value></data>
+  <data name="Option_SemanticMinutes" xml:space="preserve"><value>Предел времени поиска по смыслу в минутах, 0 = без предела</value></data>
+  <data name="Option_Config" xml:space="preserve"><value>Путь к duplens.json. По умолчанию рядом с решением</value></data>
+  <data name="Option_Verbose" xml:space="preserve"><value>Показать подробности загрузки и ошибок</value></data>
+  <data name="Option_RemoveHook" xml:space="preserve"><value>Убрать duplens из хука</value></data>
+  <data name="Scan_NewWithoutBaseline" xml:space="preserve"><value>--fail-on new без baseline: новой считается каждая группа.</value></data>
+  <data name="Config_Unknown" xml:space="preserve"><value>{1}: неизвестная настройка '{0}'.{2}</value></data>
+  <data name="Config_UnknownVariable" xml:space="preserve"><value>Переменная {0} ничего не задаёт.{1}</value></data>
+  <data name="Config_DidYouMean" xml:space="preserve"><value> Возможно, {0}?</value></data>
+  <data name="Config_WrongType" xml:space="preserve"><value>{3}: {0}: нужно значение вида {2}, указано '{1}'.</value></data>
+  <data name="Config_Number" xml:space="preserve"><value>число</value></data>
+  <data name="Config_Unreadable" xml:space="preserve"><value>Не удалось прочитать настройки {0}. {1}</value></data>
+  <data name="Config_NoFolder" xml:space="preserve"><value>Папка не найдена: {0}</value></data>
+  <data name="Config_Created" xml:space="preserve"><value>Создан {0} с настройками по умолчанию.</value></data>
+  <data name="Config_Valid" xml:space="preserve"><value>{0} без ошибок. Действующие настройки:</value></data>
+  <data name="Config_Default" xml:space="preserve"><value>по умолчанию</value></data>
+  <data name="Ci_NoBaseline" xml:space="preserve"><value>Baseline нет: новой считается каждая точная копия.</value></data>
+  <data name="Ci_Baseline" xml:space="preserve"><value>Сравнение с {0}, известных групп: {1}.</value></data>
+  <data name="Ci_BaselineDiffers" xml:space="preserve"><value>Baseline записан версией DupLens {0} или с другими настройками. Если старые копии показаны как новые, запишите его заново: duplens ci baseline.</value></data>
+  <data name="Ci_BaselineGone" xml:space="preserve"><value>Известных групп, которых больше нет в коде: {0}. Запишите baseline заново, чтобы они не вернулись: duplens ci baseline.</value></data>
+  <data name="Ci_BaselineSaved" xml:space="preserve"><value>Записан {0}, групп: {1}. Закоммитьте этот файл.</value></data>
+  <data name="Ci_NothingRead" xml:space="preserve"><value>Не разобран ни один проект, проверять нечего.</value></data>
+  <data name="Ci_Finding" xml:space="preserve"><value>{0}: методов {1}, до {2} токенов</value></data>
+  <data name="Ci_ColumnFinding" xml:space="preserve"><value>Находка</value></data>
+  <data name="Ci_ColumnWhere" xml:space="preserve"><value>Где</value></data>
+  <data name="Hook_NoGit" xml:space="preserve"><value>{0} не в репозитории git, хук ставить некуда.</value></data>
+  <data name="Hook_Foreign" xml:space="preserve"><value>Хуки этого репозитория лежат вне его, в {0}. Ими могут пользоваться другие репозитории, поэтому ничего не изменено. Чтобы добавить проверку самостоятельно, возьмите этот текст:</value></data>
+  <data name="Hook_NotShell" xml:space="preserve"><value>{0} не сценарий оболочки, поэтому он не изменён. Чтобы добавить проверку самостоятельно, вызовите из него эти команды:</value></data>
+  <data name="Hook_Installed" xml:space="preserve"><value>duplens ci добавлен в {0}. Коммит без проверки: git commit --no-verify.</value></data>
+  <data name="Hook_Unchanged" xml:space="preserve"><value>duplens ci уже есть в {0}.</value></data>
+  <data name="Hook_Removed" xml:space="preserve"><value>duplens ci убран из {0}.</value></data>
+  <data name="Hook_Absent" xml:space="preserve"><value>duplens ci нет в {0}.</value></data>
+</root>

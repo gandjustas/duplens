@@ -1,0 +1,21 @@
+root = true
+
+[*.cs]
+# SDK > VS Threading > Meziantou > Roslynator. CA1859 prefers concrete types.
+dotnet_diagnostic.MA0016.severity = none
+
+# DupLens runs as a CLI without a synchronization context.
+dotnet_diagnostic.MA0004.severity = none
+# C# string equality is ordinal. Keep == for simple comparisons.
+dotnet_diagnostic.MA0006.severity = none
+# Managed value types have no interop layout contract.
+dotnet_diagnostic.MA0008.severity = none
+# Keep related records together and allow longer pipeline methods.
+dotnet_diagnostic.MA0048.severity = none
+dotnet_diagnostic.MA0051.severity = none
+
+[tests/**/*.cs]
+# Scenario names and inline data are local to each test.
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.MA0002.severity = none

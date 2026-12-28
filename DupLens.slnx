@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DupLens.Cli/DupLens.Cli.csproj" />
+    <Project Path="src/DupLens.Core/DupLens.Core.csproj" />
+    <Project Path="src/DupLens.Embeddings/DupLens.Embeddings.csproj" />
+    <Project Path="src/DupLens.Reporting/DupLens.Reporting.csproj" />
+    <Project Path="src/DupLens.Roslyn/DupLens.Roslyn.csproj" />
+    <Project Path="src/DupLens.Storage/DupLens.Storage.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DupLens.Tests.Unit/DupLens.Tests.Unit.csproj" />
+    <Project Path="tests/DupLens.Tests.Integration/DupLens.Tests.Integration.csproj" />
+  </Folder>
+</Solution>

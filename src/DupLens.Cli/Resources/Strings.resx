@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cancelled" xml:space="preserve"><value>Cancelled.</value></data>
+  <data name="T4_Counters" xml:space="preserve"><value>T4: pairs {0}, accepted {1}; no partner by structure and API {2}, cos candidate {3}, cos gate {4}, struct/api {5}, minStruct {6}, api-disjoint {7}, behavior {8}, no vector {9}</value></data>
+  <data name="T4_Example" xml:space="preserve"><value>T4 example: {0}</value></data>
+  <data name="Error" xml:space="preserve"><value>Error: {0}</value></data>
+  <data name="Warning" xml:space="preserve"><value>Warning: {0}</value></data>
+  <data name="Command_Root" xml:space="preserve"><value>Finds duplicate C# code in a solution or project. Without arguments shows this help; "duplens ." checks the current folder.</value></data>
+  <data name="Command_Ci" xml:space="preserve"><value>Check for continuous integration: fails with code 1 on new exact copies in production code</value></data>
+  <data name="Command_CiBaseline" xml:space="preserve"><value>Record the copies that exist now, so that duplens ci fails only on new ones</value></data>
+  <data name="Command_CiHook" xml:space="preserve"><value>Run duplens ci before every commit (git pre-commit hook)</value></data>
+  <data name="Command_Config" xml:space="preserve"><value>Create duplens.json, or check it and show the settings in effect</value></data>
+  <data name="Command_Cache" xml:space="preserve"><value>Inspect or clear the local index</value></data>
+  <data name="Command_CacheStats" xml:space="preserve"><value>Show index statistics</value></data>
+  <data name="Command_CacheClear" xml:space="preserve"><value>Delete cached methods (embedding vectors are kept)</value></data>
+  <data name="Cache_Stats" xml:space="preserve"><value>Index: methods {0}, {1:F0} KB</value></data>
+  <data name="Cache_Cleared" xml:space="preserve"><value>The index is cleared.</value></data>
+  <data name="Cache_NoIndex" xml:space="preserve"><value>No index at {0}</value></data>
+  <data name="Option_Path" xml:space="preserve"><value>Solution (.sln, .slnx, .slnf), project (.csproj) or a folder with exactly one of them. Default: the current folder</value></data>
+  <data name="Option_CachePath" xml:space="preserve"><value>Solution, project or folder whose index to use</value></data>
+  <data name="Option_CacheIndex" xml:space="preserve"><value>Path of the index, instead of the one of the solution</value></data>
+  <data name="Option_ConfigPath" xml:space="preserve"><value>Folder of the solution</value></data>
+  <data name="Option_Lang" xml:space="preserve"><value>Language of the messages and reports: en | ru. Default: the language of the system</value></data>
+  <data name="Option_Tests" xml:space="preserve"><value>Test projects: exclude | separate (compared among themselves) | include (compared with everything)</value></data>
+  <data name="Option_NoTests" xml:space="preserve"><value>Same as --tests exclude</value></data>
+  <data name="Option_Project" xml:space="preserve"><value>Check only projects that match these masks (name or path)</value></data>
+  <data name="Option_Exclude" xml:space="preserve"><value>File masks to skip, besides obj, bin and generated code</value></data>
+  <data name="Option_Format" xml:space="preserve"><value>Reports, separated by commas: text | console | html | json | sarif</value></data>
+  <data name="Option_Out" xml:space="preserve"><value>Folder for report files. Default: .duplens/report next to the solution</value></data>
+  <data name="Option_Informational" xml:space="preserve"><value>Findings that need no refactoring: summary (only counted) | full</value></data>
+  <data name="Option_JsonDetails" xml:space="preserve"><value>Add tokens and fingerprints of every method to the JSON report</value></data>
+  <data name="Option_FailOn" xml:space="preserve"><value>What gives exit code 1: none | actionable (new exact copies) | new (new or grown groups of similar code) | any</value></data>
+  <data name="Option_Baseline" xml:space="preserve"><value>Known copies to compare with: a file of duplens ci baseline or an earlier JSON report. duplens ci takes duplens.baseline.json next to the solution by default</value></data>
+  <data name="Option_StrictLoad" xml:space="preserve"><value>Exit code 2 when a part of the solution was not loaded</value></data>
+  <data name="Option_Profile" xml:space="preserve"><value>How similar changed copies must be: strict | default | lenient</value></data>
+  <data name="Option_MinTokens" xml:space="preserve"><value>Skip methods shorter than this many tokens, unless they have enough statements</value></data>
+  <data name="Option_MinStatements" xml:space="preserve"><value>Number of statements that makes a short method worth checking</value></data>
+  <data name="Option_CiMinTokens" xml:space="preserve"><value>A copy shorter than this many tokens does not fail the build</value></data>
+  <data name="Option_CiMinStatements" xml:space="preserve"><value>A copy with fewer statements does not fail the build</value></data>
+  <data name="Option_Loader" xml:space="preserve"><value>How to load the solution: auto | msbuild | buildalyzer</value></data>
+  <data name="Option_Index" xml:space="preserve"><value>Path of the index. Default: .duplens/index.db next to the solution</value></data>
+  <data name="Option_NoCache" xml:space="preserve"><value>Do not use the index</value></data>
+  <data name="Option_Semantic" xml:space="preserve"><value>Also search for code with the same meaning, with a local Ollama model</value></data>
+  <data name="Option_OllamaUrl" xml:space="preserve"><value>Address of Ollama</value></data>
+  <data name="Option_Model" xml:space="preserve"><value>Embedding model</value></data>
+  <data name="Option_Dims" xml:space="preserve"><value>Length of the vectors</value></data>
+  <data name="Option_EmbedScope" xml:space="preserve"><value>Methods for the semantic search: unclustered (without copies found already) | all</value></data>
+  <data name="Option_SemanticMinutes" xml:space="preserve"><value>Time limit of the semantic search in minutes, 0 = no limit</value></data>
+  <data name="Option_Config" xml:space="preserve"><value>Path of duplens.json. Default: next to the solution</value></data>
+  <data name="Option_Verbose" xml:space="preserve"><value>Show load diagnostics and details of errors</value></data>
+  <data name="Option_RemoveHook" xml:space="preserve"><value>Remove duplens from the hook</value></data>
+  <data name="Scan_NewWithoutBaseline" xml:space="preserve"><value>--fail-on new without a baseline: every group counts as new.</value></data>
+  <data name="Config_Unknown" xml:space="preserve"><value>{1}: unknown setting '{0}'.{2}</value></data>
+  <data name="Config_UnknownVariable" xml:space="preserve"><value>The variable {0} sets nothing.{1}</value></data>
+  <data name="Config_DidYouMean" xml:space="preserve"><value> Did you mean {0}?</value></data>
+  <data name="Config_WrongType" xml:space="preserve"><value>{3}: {0} must be {2}, got '{1}'.</value></data>
+  <data name="Config_Number" xml:space="preserve"><value>a number</value></data>
+  <data name="Config_Unreadable" xml:space="preserve"><value>Cannot read the settings {0}. {1}</value></data>
+  <data name="Config_NoFolder" xml:space="preserve"><value>Folder not found: {0}</value></data>
+  <data name="Config_Created" xml:space="preserve"><value>Created {0} with the default settings.</value></data>
+  <data name="Config_Valid" xml:space="preserve"><value>{0} is valid. Settings in effect:</value></data>
+  <data name="Config_Default" xml:space="preserve"><value>default</value></data>
+  <data name="Ci_NoBaseline" xml:space="preserve"><value>No baseline: every exact copy counts as new.</value></data>
+  <data name="Ci_Baseline" xml:space="preserve"><value>Compared with {0}, known groups: {1}.</value></data>
+  <data name="Ci_BaselineDiffers" xml:space="preserve"><value>The baseline was recorded by DupLens {0} or with other settings. If old copies are reported as new, record it again: duplens ci baseline.</value></data>
+  <data name="Ci_BaselineGone" xml:space="preserve"><value>Known groups that are no longer in the code: {0}. Record the baseline again so that they do not return: duplens ci baseline.</value></data>
+  <data name="Ci_BaselineSaved" xml:space="preserve"><value>Saved {0}, groups: {1}. Commit this file.</value></data>
+  <data name="Ci_NothingRead" xml:space="preserve"><value>No project was analyzed, so there is nothing to check.</value></data>
+  <data name="Ci_Finding" xml:space="preserve"><value>{0}: methods {1}, up to {2} tokens</value></data>
+  <data name="Ci_ColumnFinding" xml:space="preserve"><value>Finding</value></data>
+  <data name="Ci_ColumnWhere" xml:space="preserve"><value>Where</value></data>
+  <data name="Hook_NoGit" xml:space="preserve"><value>{0} is not in a git repository, there is nowhere to put the hook.</value></data>
+  <data name="Hook_Foreign" xml:space="preserve"><value>Hooks of this repository are in {0}, outside of it. Other repositories may use them, so nothing was changed. To add the check yourself, use this text:</value></data>
+  <data name="Hook_NotShell" xml:space="preserve"><value>{0} is not a shell script, so it was not changed. To add the check yourself, call these commands from it:</value></data>
+  <data name="Hook_Installed" xml:space="preserve"><value>Added duplens ci to {0}. To commit without the check: git commit --no-verify.</value></data>
+  <data name="Hook_Unchanged" xml:space="preserve"><value>duplens ci is already in {0}.</value></data>
+  <data name="Hook_Removed" xml:space="preserve"><value>Removed duplens ci from {0}.</value></data>
+  <data name="Hook_Absent" xml:space="preserve"><value>duplens ci is not in {0}.</value></data>
+</root>

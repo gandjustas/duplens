@@ -1,0 +1,6 @@
+{
+  "$schema": "./docs/duplens.schema.json",
+  "ci": {
+    "strictLoad": true
+  }
+}

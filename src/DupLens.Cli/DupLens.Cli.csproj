@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>duplens</AssemblyName>
+    <RootNamespace>DupLens.Cli</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>duplens</ToolCommandName>
+    <!-- a machine that has only a newer .NET -->
+    <RollForward>Major</RollForward>
+    <PackageId>DupLens</PackageId>
+    <Description>Finds duplicate C# code in .NET solutions: exact and renamed copies, copies with changes, near copies and repeated steps. Compares behavior as well as text and says what to extract and what to keep separate. Text, HTML, JSON and SARIF reports, and a CI gate that blocks only new duplicates.</Description>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)..\..\artifacts</PackageOutputPath>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>nuget-readme.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageTags>duplicate-code;duplicate-detection;clone-detection;csharp;refactoring;roslyn;static-analysis;code-quality;dotnet-tool</PackageTags>
+    <PackageProjectUrl>https://github.com/gandjustas/duplens</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/gandjustas/duplens</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>0.12.0
+
+The first public release.
+
+Upgrading from 0.11
+- "duplens path" replaces "duplens scan path", the old form still works.
+- An ordinary run returns 0 whatever it finds. Use "duplens ci" to fail on findings.
+- Tests are not checked by default. Reports go to .duplens/report.
+- An unknown key in duplens.json is an error. A wrong command line returns 3.
+- Baselines of 0.9.0 and later stay valid. The first scan rebuilds the index.
+
+New
+- duplens config, duplens ci, duplens ci baseline, duplens ci install-hook.
+- Every setting can be given by a DUPLENS_* variable.
+- Reports in English and Russian.
+
+All versions: https://github.com/gandjustas/duplens/blob/main/CHANGELOG.md</PackageReleaseNotes>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\LICENSE.txt" Pack="true" PackagePath="/" />
+    <None Include="..\..\docs\nuget-readme.md" Pack="true" PackagePath="/" />
+    <None Include="..\..\docs\icon.png" Pack="true" PackagePath="/" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.txt" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\DupLens.Core\DupLens.Core.csproj" />
+    <ProjectReference Include="..\DupLens.Roslyn\DupLens.Roslyn.csproj" />
+    <ProjectReference Include="..\DupLens.Storage\DupLens.Storage.csproj" />
+    <ProjectReference Include="..\DupLens.Reporting\DupLens.Reporting.csproj" />
+    <ProjectReference Include="..\DupLens.Embeddings\DupLens.Embeddings.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.EnvironmentVariables" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" />
+    <PackageReference Include="System.CommandLine" />
+    <PackageReference Include="Spectre.Console" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DupLens.Tests.Unit" />
+    <InternalsVisibleTo Include="DupLens.Tests.Integration" />
+  </ItemGroup>
+  <!-- SQLite ships native libraries for phones and the browser too (12 MB of the package). A dotnet tool cannot run there. -->
+  <Target Name="ExcludeMobileNativeAssets" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                             Condition="$([System.Text.RegularExpressions.Regex]::IsMatch('%(ResolvedFileToPublish.RelativePath)', '^runtimes[\\/](android|browser|ios|iossimulator|maccatalyst)-'))" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,11 @@
+<Project>
+  <!-- Texts for people: Resources/Strings.resx in English, Strings.ru.resx in Russian. The class Strings is generated from the first. -->
+  <ItemGroup Condition="Exists('$(MSBuildProjectDirectory)/Resources/Strings.resx')">
+    <EmbeddedResource Update="Resources/Strings.resx" StronglyTypedLanguage="CSharp" StronglyTypedNamespace="$(RootNamespace).Resources"
+                      StronglyTypedClassName="Strings" StronglyTypedFileName="$(IntermediateOutputPath)Strings.Designer.cs" />
+    <Using Include="$(RootNamespace).Resources" />
+  </ItemGroup>
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)/Resources/Strings.resx')">
+    <CoreCompileDependsOn>PrepareResources;$(CoreCompileDependsOn)</CoreCompileDependsOn>
+  </PropertyGroup>
+</Project>

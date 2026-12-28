@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DupLens.Roslyn/DupLens.Roslyn.csproj" />
+    <ProjectReference Include="../../src/DupLens.Embeddings/DupLens.Embeddings.csproj" />
+    <ProjectReference Include="../../src/DupLens.Reporting/DupLens.Reporting.csproj" />
+  </ItemGroup>
+</Project>

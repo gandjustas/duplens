@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../EnglishCulture.cs" Link="EnglishCulture.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DupLens.Cli\DupLens.Cli.csproj" />
+    <ProjectReference Include="..\..\src\DupLens.Core\DupLens.Core.csproj" />
+    <ProjectReference Include="..\..\src\DupLens.Roslyn\DupLens.Roslyn.csproj" />
+    <ProjectReference Include="..\..\src\DupLens.Storage\DupLens.Storage.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit" />
+  </ItemGroup>
+</Project>

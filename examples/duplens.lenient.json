@@ -1,0 +1,6 @@
+{
+  "$schema": "https://raw.githubusercontent.com/gandjustas/duplens/main/docs/duplens.schema.json",
+  "profile": "lenient",
+  "tests": "separate",
+  "informational": "full"
+}

@@ -1,0 +1,44 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build
+        run: dotnet build DupLens.slnx -c Release -warnaserror
+
+      - name: Test
+        run: dotnet test --solution DupLens.slnx -c Release --no-build
+
+      - name: Test release comparison
+        run: node --test tests/Releases/corpus.test.mjs
+
+      - name: Check DupLens with itself
+        run: dotnet run --project src/DupLens.Cli -c Release --no-build -- ci
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-${{ matrix.os }}
+          path: '**/TestResults/**'
+          if-no-files-found: ignore

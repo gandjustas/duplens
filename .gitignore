@@ -1,0 +1,12 @@
+bin/
+obj/
+artifacts/
+.duplens/
+*.user
+.vs/
+.idea/
+TestResults/
+tool-test/
+.qwen/
+core
+core.*

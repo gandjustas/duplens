@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Hint_Default" xml:space="preserve"><value>рассмотрите выделение: {0}</value></data>
+  <data name="Kind_ExactT1" xml:space="preserve"><value>T1 точные копии</value></data>
+  <data name="Kind_RenamedT2" xml:space="preserve"><value>T2 переименованные копии</value></data>
+  <data name="Kind_ParametricT2P" xml:space="preserve"><value>T2p копии с другими литералами</value></data>
+  <data name="Kind_GappedT3" xml:space="preserve"><value>T3 копии с изменениями</value></data>
+  <data name="Kind_SemanticT4" xml:space="preserve"><value>T4 семантически близкие</value></data>
+  <data name="Kind_ShapeOnly" xml:space="preserve"><value>совпадает только форма</value></data>
+  <data name="Kind_BehaviorDivergent" xml:space="preserve"><value>разное поведение</value></data>
+  <data name="Kind_GuardLike" xml:space="preserve"><value>проверки аргументов</value></data>
+  <data name="Kind_SharedFile" xml:space="preserve"><value>общий файл (Link)</value></data>
+  <data name="Kind_FrameworkTemplate" xml:space="preserve"><value>шаблон фреймворка</value></data>
+  <data name="Kind_WithSimilar" xml:space="preserve"><value>{0} и похожие методы</value></data>
+  <data name="Reason_BehaviorDivergent" xml:space="preserve"><value>похожий каркас, но операции различаются, выделение общего метода изменит поведение</value></data>
+  <data name="Reason_ShapeOnly" xml:space="preserve"><value>одинаковая форма, разные типы и вызовы (DTO, мапперы, CRUD), обычно оправдано</value></data>
+  <data name="Reason_GuardLike" xml:space="preserve"><value>проверки аргументов и null, ожидаемое сходство</value></data>
+  <data name="Reason_SharedFile" xml:space="preserve"><value>один исходный файл, подключённый в несколько проектов, это не дублирование</value></data>
+  <data name="Reason_FrameworkTemplate" xml:space="preserve"><value>переопределения Initialize, Dispose, Equals и подобных членов фреймворка</value></data>
+  <data name="Advice_TestsCopyProduction" xml:space="preserve"><value>в тестах копия рабочего метода, изменений в основном коде они не заметят</value></data>
+  <data name="Advice_TestIndependent" xml:space="preserve"><value>тест должен проверять основной код независимой реализацией</value></data>
+  <data name="Advice_CopiedType" xml:space="preserve"><value>тип скопирован целиком (токенов: {0})</value></data>
+  <data name="Advice_TestCodeSame" xml:space="preserve"><value>код тестов совпадает полностью</value></data>
+  <data name="Advice_DependencyCostly" xml:space="preserve"><value>новая ссылка между проектами дороже короткой копии</value></data>
+  <data name="Advice_CoreSame" xml:space="preserve"><value>код основных участников совпадает полностью</value></data>
+  <data name="Advice_CodeSame" xml:space="preserve"><value>код совпадает полностью</value></data>
+  <data name="Advice_StatementsInRow" xml:space="preserve"><value>совпадающих инструкций подряд: {0}</value></data>
+  <data name="Advice_TestDataDiffers" xml:space="preserve"><value>сценарии отличаются только данными, подойдёт общий метод или параметризованный тест</value></data>
+  <data name="Advice_TestSkeleton" xml:space="preserve"><value>у сценариев общий только каркас</value></data>
+  <data name="Advice_TooShort" xml:space="preserve"><value>общий код короче {0} токенов</value></data>
+  <data name="Advice_OwnOperations" xml:space="preserve"><value>код совпадает, но вызывает собственные копии операций, объединяйте вместе с ними</value></data>
+  <data name="Advice_TypesOrLiterals" xml:space="preserve"><value>код совпадает, различаются типы или литералы</value></data>
+  <data name="Advice_OnlyLiterals" xml:space="preserve"><value>копии отличаются только литералами</value></data>
+  <data name="Advice_FewNames" xml:space="preserve"><value>копии отличаются несколькими именами</value></data>
+  <data name="Advice_FragmentInside" xml:space="preserve"><value>совпадающих инструкций подряд: {0}, различия остаются снаружи</value></data>
+  <data name="Advice_AlmostSame" xml:space="preserve"><value>код почти одинаковый, отличаются имена и вызовы</value></data>
+  <data name="Advice_SameOperations" xml:space="preserve"><value>набор операций совпадает, различаются проверки или форма записи</value></data>
+  <data name="Advice_OnlySkeleton" xml:space="preserve"><value>общий только каркас, операции разные</value></data>
+  <data name="Keep_ExpectedResult" xml:space="preserve"><value>ожидаемый результат каждого сценария</value></data>
+  <data name="Keep_Literals" xml:space="preserve"><value>значения литералов</value></data>
+  <data name="Keep_Names" xml:space="preserve"><value>имена {0}</value></data>
+  <data name="Keep_Calls" xml:space="preserve"><value>вызовы {0}</value></data>
+  <data name="Keep_Counterparts" xml:space="preserve"><value>одноимённые операции из разных типов: {0}</value></data>
+  <data name="Keep_TestData" xml:space="preserve"><value>входные данные и ожидаемые результаты сценариев</value></data>
+  <data name="Keep_Checks" xml:space="preserve"><value>проверки и порядок вычислений</value></data>
+  <data name="Hint_NearCopy" xml:space="preserve"><value>Код почти одинаковый, но вызывает другие операции. Проверьте, можно ли вынести отличие в параметр.</value></data>
+  <data name="Hint_Mixed" xml:space="preserve"><value>Совпадают основной код и тест. Проверьте, нужна ли независимая реализация.</value></data>
+  <data name="Hint_Test" xml:space="preserve"><value>Сравните подготовку данных. Сохраните отдельные проверки сценариев.</value></data>
+  <data name="Hint_CopiedType" xml:space="preserve"><value>Тип скопирован в другой проект целиком (токенов: {0}). Решайте о нём целиком, а не об отдельном методе.</value></data>
+  <data name="Hint_Extract" xml:space="preserve"><value>Совпадают структура, литералы и разрешённые символы. Рассмотрите выделение общего метода.</value></data>
+  <data name="Hint_Semantic" xml:space="preserve"><value>Близкие векторы. Сравните условия, результаты и побочные эффекты.</value></data>
+  <data name="Hint_Parametric" xml:space="preserve"><value>Сравните значения литералов и проверьте, удобно ли передавать их параметрами.</value></data>
+  <data name="Hint_Gapped" xml:space="preserve"><value>Совпадает часть кода. Проверьте различия внутри и вокруг общего фрагмента.</value></data>
+  <data name="Hint_Small" xml:space="preserve"><value>Проверьте, окупится ли выделение небольшого или неоднородного фрагмента.</value></data>
+  <data name="Hint_CallsDiffer" xml:space="preserve"><value>Различаются вызовы ({0} / {1}). Проверьте результаты и побочные эффекты.</value></data>
+  <data name="Note_CopySets" xml:space="preserve"><value>Наборов копий внутри: {0}. Вывод относится к самому большому, методов в нём: {1}.</value></data>
+  <data name="Note_Satellites" xml:space="preserve"><value>Спутники: {0}. Они связаны слабее и в вердикт ядра не входят.</value></data>
+  <data name="Note_ExactInside" xml:space="preserve"><value>Точные копии внутри группы: {0}. Их можно выделить отдельно от остальных участников.</value></data>
+  <data name="Cost_NoDependency" xml:space="preserve"><value>У проектов нет общей зависимости, а копия короткая. Новая ссылка между проектами может обойтись дороже дубликата.</value></data>
+  <data name="Cost_ManyOperations" xml:space="preserve"><value>Код совпадает, но опирается на операции проекта: {0} ({1}). Сверьте их контракты, права доступа и транзакции, затем объединяйте.</value></data>
+  <data name="Behavior_Atoms" xml:space="preserve"><value>поведение отличается: {0} → {1}</value></data>
+  <data name="Behavior_Structure" xml:space="preserve"><value>поведение отличается: структура инструкций</value></data>
+  <data name="Behavior_Added" xml:space="preserve"><value>добавлена инструкция с эффектом: {0}</value></data>
+  <data name="Hint_Divergent" xml:space="preserve"><value>похожий каркас, но {0}; выделение общего метода изменит семантику</value></data>
+  <data name="Hint_FrameworkTemplate" xml:space="preserve"><value>переопределение шаблонного члена фреймворка (Initialize/Dispose/Equals…), ожидаемая форма, а не дублирование</value></data>
+  <data name="Hint_SharedFile" xml:space="preserve"><value>один общий файл, подключаемый в несколько проектов (Compile Include … Link), это не дублирование</value></data>
+  <data name="Hint_GuardLike" xml:space="preserve"><value>проверки аргументов и null, ожидаемое сходство, выделять общий код обычно незачем</value></data>
+  <data name="Hint_ShapeOnly" xml:space="preserve"><value>одинаковая форма, разная семантика (DTO, маппер, CRUD), обычно оправдано, объединять не нужно</value></data>
+  <data name="Location_Private" xml:space="preserve"><value>частный метод в {0}</value></data>
+  <data name="Location_Internal" xml:space="preserve"><value>внутренний вспомогательный метод в проекте {0}</value></data>
+  <data name="Location_Shared" xml:space="preserve"><value>общий вспомогательный метод в {0} (общая зависимость)</value></data>
+  <data name="Location_Linked" xml:space="preserve"><value>существующий общий исходный код '{0}' (подключён по ссылке, эти проекты уже им пользуются)</value></data>
+  <data name="Location_NewProject" xml:space="preserve"><value>новый общий проект (нет общей зависимости)</value></data>
+  <data name="Warn_PairLimit" xml:space="preserve"><value>Поиск T3 неполный. Превышен лимит {0} пар-кандидатов, обработано методов: {1} из {2}. Сузьте область через --project или --exclude.</value></data>
+  <data name="Warn_GraphLimit" xml:space="preserve"><value>Поиск T3 неполный. Превышен лимит {0} пар при обходе графа вызовов.</value></data>
+  <data name="Warn_NoProjects" xml:space="preserve"><value>Ни один проект не подошёл под фильтры, анализировать нечего.</value></data>
+  <data name="Semantic_NotConnected" xml:space="preserve"><value>T4 не подключён.</value></data>
+  <data name="Load_Fallback" xml:space="preserve"><value>MSBuildWorkspace не загрузил решение ({0}). Использован Buildalyzer.</value></data>
+  <data name="Load_NoCompilation" xml:space="preserve"><value>Не удалось получить компиляцию.</value></data>
+  <data name="Load_BuildalyzerFailed" xml:space="preserve"><value>Сбой Buildalyzer. {0}</value></data>
+  <data name="Load_BuildalyzerNoOptions" xml:space="preserve"><value>Buildalyzer не получил параметры компиляции.</value></data>
+  <data name="Load_Unresolved" xml:space="preserve"><value>Не найдены типы или сборки: {1}, например: {0}. Выполните dotnet restore.</value></data>
+  <data name="Baseline_NotReport" xml:space="preserve"><value>Нужен JSON-отчёт DupLens с составом семейств.</value></data>
+  <data name="Baseline_Newer" xml:space="preserve"><value>Baseline записан в формате {0}, эта версия DupLens читает форматы до {1}. Обновите DupLens или снимите baseline заново.</value></data>
+  <data name="Baseline_NoUnits" xml:space="preserve"><value>В baseline отсутствует units.</value></data>
+  <data name="Baseline_BadReference" xml:space="preserve"><value>В baseline неверная ссылка на метод.</value></data>
+  <data name="Baseline_UnknownKind" xml:space="preserve"><value>Неизвестная категория в baseline.</value></data>
+  <data name="Baseline_BadFamily" xml:space="preserve"><value>Неполное семейство в baseline.</value></data>
+  <data name="Baseline_Missing" xml:space="preserve"><value>В baseline отсутствует {0}.</value></data>
+  <data name="Path_NotFound" xml:space="preserve"><value>Путь не найден: {0}</value></data>
+  <data name="Path_NoSolution" xml:space="preserve"><value>В папке {0} нет решения или проекта (.sln, .slnx, .slnf, .csproj). Укажите путь к нему.</value></data>
+  <data name="Path_Several" xml:space="preserve"><value>В папке {0} несколько решений или проектов: {1}. Укажите путь к одному из них.</value></data>
+  <data name="Path_BadFilter" xml:space="preserve"><value>Фильтр решения {0} повреждён: {1}</value></data>
+  <data name="Config_OneOf" xml:space="preserve"><value>{0}: допустимо {1}, указано '{2}'.</value></data>
+  <data name="Config_Empty" xml:space="preserve"><value>{0}: список не должен быть пустым.</value></data>
+  <data name="Config_Positive" xml:space="preserve"><value>{0}: нужно положительное число, указано {1}.</value></data>
+  <data name="Config_Range" xml:space="preserve"><value>{0}: допустимо от {1} до {2}, указано {3}.</value></data>
+  <data name="Baseline_Damaged" xml:space="preserve"><value>Baseline {0} повреждён: {1}</value></data>
+</root>

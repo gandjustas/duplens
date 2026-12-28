@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Text_Title" xml:space="preserve"><value>DupLens: рекомендации по устранению дублирования кода</value></data>
+  <data name="Text_Analyzed" xml:space="preserve"><value>Проанализировано: методов {0}, файлов {1}, проектов {2}, за {3:F1} с ({4}).</value></data>
+  <data name="Text_FromCache" xml:space="preserve"><value>кэш</value></data>
+  <data name="Text_Warning" xml:space="preserve"><value>Внимание: {0}</value></data>
+  <data name="Text_Example" xml:space="preserve"><value>пример: {0}</value></data>
+  <data name="Text_Revision" xml:space="preserve"><value>Ревизия: {0}{1}.</value></data>
+  <data name="Text_Dirty" xml:space="preserve"><value> (рабочее дерево с изменениями)</value></data>
+  <data name="Text_Projects" xml:space="preserve"><value>Проекты: {0}.</value></data>
+  <data name="Text_NoDuplicates" xml:space="preserve"><value>Дубликатов не найдено.</value></data>
+  <data name="Text_NothingToDo" xml:space="preserve"><value>Дубликатов не найдено, объединять ничего не нужно.</value></data>
+  <data name="Text_Found" xml:space="preserve"><value>Найдено семейств дубликатов: {0} (основной код: {1}, тесты: {2}, смешанные: {3}).</value></data>
+  <data name="Section_Main" xml:space="preserve"><value>Основной код</value></data>
+  <data name="Section_Tests" xml:space="preserve"><value>Тестовый код</value></data>
+  <data name="Section_Mixed" xml:space="preserve"><value>Основной код и тесты</value></data>
+  <data name="Section_NearAll" xml:space="preserve"><value>Почти копии, все пары</value></data>
+  <data name="Section_Informational" xml:space="preserve"><value>Информационно, {0}</value></data>
+  <data name="Text_More" xml:space="preserve"><value>… и ещё {0}. Подробный список: --informational full или отчёт HTML.</value></data>
+  <data name="Text_FullList" xml:space="preserve"><value>Подробный список: --informational full или отчёт HTML.</value></data>
+  <data name="Text_InformationalTotal" xml:space="preserve"><value>Информационно (рефакторинг не нужен), групп: {0}.</value></data>
+  <data name="Text_File" xml:space="preserve"><value>Текстовый отчёт: {0}</value></data>
+  <data name="Html_File" xml:space="preserve"><value>Отчёт HTML: {0}</value></data>
+  <data name="Json_File" xml:space="preserve"><value>Отчёт JSON: {0}</value></data>
+  <data name="Sarif_File" xml:space="preserve"><value>Отчёт SARIF: {0}</value></data>
+  <data name="Family_Short" xml:space="preserve"><value>{0}, до {1} токенов, {2}: {3}</value></data>
+  <data name="Family_Title" xml:space="preserve"><value>{0}: методов {1}, до {2} токенов (приоритет {3:F1}{4}).</value></data>
+  <data name="Family_New" xml:space="preserve"><value>, НОВОЕ относительно baseline</value></data>
+  <data name="Family_Blocks" xml:space="preserve"><value>, блокирует сборку</value></data>
+  <data name="Family_BlockingSets" xml:space="preserve"><value>Блокируют точные подгруппы: {0}</value></data>
+  <data name="Family_ExactSubgroup" xml:space="preserve"><value>Точная подгруппа: {0} (остальные участники связаны слабее).</value></data>
+  <data name="Family_Satellites" xml:space="preserve"><value>Спутники (вне ядра, связаны слабее): {0}.</value></data>
+  <data name="Family_Methods" xml:space="preserve"><value>Дублирующиеся методы:</value></data>
+  <data name="Family_MoreMethods" xml:space="preserve"><value>… и ещё {0}</value></data>
+  <data name="Family_Recommendation" xml:space="preserve"><value>Рекомендация: {0}</value></data>
+  <data name="Family_Similarity" xml:space="preserve"><value>Схожесть{0}: форма {1:F2}, токены {2:F2}, покрытие {3:F2}, API {4:F2}.</value></data>
+  <data name="Family_Pair" xml:space="preserve"><value> (пара {0})</value></data>
+  <data name="Family_SameLiterals" xml:space="preserve"><value>Совпадает форма с заменой литералов.</value></data>
+  <data name="Family_SameNames" xml:space="preserve"><value>Совпадает форма после нормализации имён.</value></data>
+  <data name="Family_SameTokens" xml:space="preserve"><value>Совпадают исходные токены.</value></data>
+  <data name="Family_Cosine" xml:space="preserve"><value>Косинусное сходство векторов: {0:F3}.</value></data>
+  <data name="Family_Fragment" xml:space="preserve"><value>Совпадающий фрагмент: строки {0}–{1} ≈ {2}–{3}{4}.</value></data>
+  <data name="Family_MoreFragments" xml:space="preserve"><value> (и ещё {0})</value></data>
+  <data name="Sets_Title" xml:space="preserve"><value>Наборы копий: {0}, в них методов {1} из {2}.</value></data>
+  <data name="Sets_LiteralsDiffer" xml:space="preserve"><value> (различаются литералы)</value></data>
+  <data name="Sets_More" xml:space="preserve"><value>… и ещё наборов: {0}</value></data>
+  <data name="Sets_Outside" xml:space="preserve"><value>Похожи, но копий в группе не имеют: {0}.</value></data>
+  <data name="Edges_Title" xml:space="preserve"><value>Связи ({0}{1}):</value></data>
+  <data name="Edges_Unverified" xml:space="preserve"><value>, не проверено: {0}</value></data>
+  <data name="Edges_Hash" xml:space="preserve"><value>{0} (одинаковые хеши): {1}</value></data>
+  <data name="Edges_Pair" xml:space="preserve"><value>{0} ↔ {1} [{2}]: форма {3:F2}, токены {4:F2}, покрытие {5:F2}, API {6:F2}{7}</value></data>
+  <data name="Edges_Lines" xml:space="preserve"><value>; строки {0}–{1} ≈ {2}–{3}</value></data>
+  <data name="Edges_More" xml:space="preserve"><value>… и ещё проверенных связей: {0}</value></data>
+  <data name="Review_ExtractAt" xml:space="preserve"><value>{0} Возможное место: {1}.</value></data>
+  <data name="Review_Check" xml:space="preserve"><value>Требует проверки. {0}</value></data>
+  <data name="Review_Info" xml:space="preserve"><value>Информационно. {0}</value></data>
+  <data name="Review_Extract" xml:space="preserve"><value>стоит объединить</value></data>
+  <data name="Review_Inspect" xml:space="preserve"><value>проверить</value></data>
+  <data name="Review_Informational" xml:space="preserve"><value>информационно</value></data>
+  <data name="Change_New" xml:space="preserve"><value>новое</value></data>
+  <data name="Change_Existing" xml:space="preserve"><value>известное</value></data>
+  <data name="Change_Expanded" xml:space="preserve"><value>выросло</value></data>
+  <data name="Change_Reduced" xml:space="preserve"><value>уменьшилось</value></data>
+  <data name="Load_Incomplete" xml:space="preserve"><value>Неполная загрузка. {0}{1}</value></data>
+  <data name="Load_More" xml:space="preserve"><value>Неполная загрузка. Ещё проблем: {0}, полный список в JSON.</value></data>
+  <data name="Semantic_Scope" xml:space="preserve"><value>T4, {0}: кандидатов {1} из {2} методов, {3}.</value></data>
+  <data name="Semantic_Skipped" xml:space="preserve"><value>пропущено, {0}</value></data>
+  <data name="Semantic_Checked" xml:space="preserve"><value>проверено</value></data>
+  <data name="Semantic_Counters" xml:space="preserve"><value>T4-кандидаты: пар {0}, принято {1}; отклонено: без пары по структуре и API {2}, cos-кандидат {3}, cos-гейт {4}, struct/api {5}, minStruct {6}, api-disjoint {7}, разное поведение {8}, без вектора {9}.</value></data>
+  <data name="Cost_Text" xml:space="preserve"><value>Цена объединения: общий код {0} токенов, побочных эффектов {1}, операций проекта {2}, {3}.</value></data>
+  <data name="Scope_SameType" xml:space="preserve"><value>один тип</value></data>
+  <data name="Scope_SameProject" xml:space="preserve"><value>один проект</value></data>
+  <data name="Scope_CommonDependency" xml:space="preserve"><value>разные проекты с общей зависимостью</value></data>
+  <data name="Scope_LinkedSource" xml:space="preserve"><value>проекты с общими исходниками</value></data>
+  <data name="Scope_NewDependency" xml:space="preserve"><value>разные проекты без общей зависимости</value></data>
+  <data name="Advice_Text" xml:space="preserve"><value>Совет: {0}. Основание: {1}.</value></data>
+  <data name="Advice_Move" xml:space="preserve"><value>Перенести {0}.</value></data>
+  <data name="Advice_Keep" xml:space="preserve"><value>Сохранить различия: {0}.</value></data>
+  <data name="Action_ExtractMethod" xml:space="preserve"><value>вынести общий метод</value></data>
+  <data name="Action_ExtractFragment" xml:space="preserve"><value>вынести общий фрагмент</value></data>
+  <data name="Action_Parameterize" xml:space="preserve"><value>свести к одному методу с параметрами</value></data>
+  <data name="Action_ShareTestSetup" xml:space="preserve"><value>вынести общую часть тестов</value></data>
+  <data name="Action_ShareType" xml:space="preserve"><value>объединить тип целиком</value></data>
+  <data name="Action_CallProductionCode" xml:space="preserve"><value>вызывать в тестах рабочий метод вместо копии</value></data>
+  <data name="Action_KeepSeparate" xml:space="preserve"><value>оставить раздельно</value></data>
+  <data name="Fragment_Lines" xml:space="preserve"><value>строки {0}–{1} ≈ {2}–{3} ({4} токенов{5})</value></data>
+  <data name="Fragment_OneResult" xml:space="preserve"><value>, вернуть одно значение</value></data>
+  <data name="Fragment_Results" xml:space="preserve"><value>, вернуть значений: {0}</value></data>
+  <data name="Topic_Text" xml:space="preserve"><value>Тема: находок об одних и тех же типах: {0} ({1}). Их выгоднее решать вместе.</value></data>
+  <data name="Near_Title" xml:space="preserve"><value>Почти копии</value></data>
+  <data name="Near_Reason" xml:space="preserve"><value>код совпадает не меньше чем на 90%, отличаются имена и вызовы, на решение CI не влияют</value></data>
+  <data name="Near_About" xml:space="preserve"><value>Почти копии: групп {0}, методов {1} (групп в тестах: {2}). Код совпадает не меньше чем на 90%, но отличаются имена и вызовы. На решение CI не влияют.</value></data>
+  <data name="Near_Differences" xml:space="preserve"><value>. Различия: {0}</value></data>
+  <data name="Copies_Title" xml:space="preserve"><value>Копии с дополнительным кодом</value></data>
+  <data name="Copies_About" xml:space="preserve"><value>Копии с дополнительным кодом: групп {0}, методов {1}. Один метод почти целиком есть в другом, но в копию добавили проверку, обёртку или ещё один шаг. На решение CI не влияют.</value></data>
+  <data name="Tokens" xml:space="preserve"><value>{0} токенов</value></data>
+  <data name="Common_Code" xml:space="preserve"><value>Общий код: {0} токенов{1}.</value></data>
+  <data name="Common_CodeUpTo" xml:space="preserve"><value>Общий код: до {0} токенов{1}.</value></data>
+  <data name="Fragments_Title" xml:space="preserve"><value>Общие фрагменты</value></data>
+  <data name="Fragments_About" xml:space="preserve"><value>Общие фрагменты: мест {0}, методов {1}. Методы в целом разные, но один шаг у них общий, и его можно вынести в отдельный метод. На решение CI не влияют.</value></data>
+  <data name="Fragments_Others" xml:space="preserve"><value>Не показано мест: {0}. Фрагмент короткий, возвращает несколько значений или только перечисляет присваивания и вызовы.</value></data>
+  <data name="Fragments_Projects" xml:space="preserve"><value>Проекты: {0}{1}.</value></data>
+  <data name="Fragments_MoreProjects" xml:space="preserve"><value> и ещё {0}</value></data>
+  <data name="Informational_Group" xml:space="preserve"><value>{0}: групп {1}, методов {2}. {3}.</value></data>
+  <data name="Informational_Fragments" xml:space="preserve"><value>Общий фрагмент можно вынести в {0}.</value></data>
+  <data name="Console_Summary" xml:space="preserve"><value>методов {0}, файлов {1}, проектов {2}, за {3:F2} с ({4})</value></data>
+  <data name="Console_NewFamilies" xml:space="preserve"><value>Новых семейств относительно baseline: {0}</value></data>
+  <data name="Console_Informational" xml:space="preserve"><value>Информационно (рефакторинг не нужен)</value></data>
+  <data name="Column_Kind" xml:space="preserve"><value>Вид</value></data>
+  <data name="Column_Members" xml:space="preserve"><value>Методов</value></data>
+  <data name="Column_Tokens" xml:space="preserve"><value>Токенов</value></data>
+  <data name="Column_Priority" xml:space="preserve"><value>Приоритет</value></data>
+  <data name="Column_FanIn" xml:space="preserve"><value>Вызовов</value></data>
+  <data name="Column_Evidence" xml:space="preserve"><value>Схожесть</value></data>
+  <data name="Column_Where" xml:space="preserve"><value>Где</value></data>
+  <data name="Column_Hint" xml:space="preserve"><value>Подсказка</value></data>
+  <data name="Tag_New" xml:space="preserve"><value>НОВОЕ</value></data>
+  <data name="Tag_Sets" xml:space="preserve"><value>наборов копий: {0}</value></data>
+  <data name="Tag_Satellites" xml:space="preserve"><value>спутников: {0}</value></data>
+  <data name="Tag_Block" xml:space="preserve"><value>БЛОКИРУЕТ</value></data>
+  <data name="Sarif_Message" xml:space="preserve"><value>{0}: методов {1}, до {2} токенов, приоритет {3:F0}{4}. {5} {6}</value></data>
+  <data name="Rule_DUP001" xml:space="preserve"><value>Точный или переименованный дубликат</value></data>
+  <data name="Rule_DUP001_About" xml:space="preserve"><value>Одинаковый код или код, который отличается только именами (T1/T2).</value></data>
+  <data name="Rule_DUP002" xml:space="preserve"><value>Дубликат с изменениями</value></data>
+  <data name="Rule_DUP002_About" xml:space="preserve"><value>Копия, в которой добавлены или удалены инструкции (T3).</value></data>
+  <data name="Rule_DUP003" xml:space="preserve"><value>Семантический дубликат</value></data>
+  <data name="Rule_DUP003_About" xml:space="preserve"><value>Семантически близкий код, найденный по векторам (T4, включается отдельно).</value></data>
+  <data name="Rule_DUP004" xml:space="preserve"><value>Параметризуемый дубликат</value></data>
+  <data name="Rule_DUP004_About" xml:space="preserve"><value>Копии отличаются только литералами (T2p).</value></data>
+  <data name="Rule_DUP005" xml:space="preserve"><value>Информационное сходство</value></data>
+  <data name="Rule_DUP005_About" xml:space="preserve"><value>Одинаковая форма при разной семантике или проверки аргументов.</value></data>
+  <data name="Rule_DUP006" xml:space="preserve"><value>Общий подключённый файл</value></data>
+  <data name="Rule_DUP006_About" xml:space="preserve"><value>Один файл, который компилируется в несколько проектов (Compile Link), это не дублирование.</value></data>
+  <data name="Rule_DUP007" xml:space="preserve"><value>Переопределение шаблонного члена</value></data>
+  <data name="Rule_DUP007_About" xml:space="preserve"><value>Одинаковые переопределения известных членов фреймворка (Initialize/Dispose/Equals), ожидаемая форма.</value></data>
+  <data name="Html_Lang" xml:space="preserve"><value>ru</value></data>
+  <data name="Html_Locale" xml:space="preserve"><value>ru-RU</value></data>
+  <data name="Html_Title" xml:space="preserve"><value>DupLens: отчёт о дубликатах</value></data>
+  <data name="Html_AllKinds" xml:space="preserve"><value>Все категории</value></data>
+  <data name="Html_Review" xml:space="preserve"><value>Рекомендация</value></data>
+  <data name="Html_AllReviews" xml:space="preserve"><value>Все рекомендации</value></data>
+  <data name="Html_Extract" xml:space="preserve"><value>Стоит объединить</value></data>
+  <data name="Html_Inspect" xml:space="preserve"><value>Проверить</value></data>
+  <data name="Html_Informational" xml:space="preserve"><value>Информационно</value></data>
+  <data name="Html_Blocks" xml:space="preserve"><value>Блокируют CI</value></data>
+  <data name="Html_Search" xml:space="preserve"><value>Поиск: класс, метод, файл, проект…</value></data>
+  <data name="Html_Methods" xml:space="preserve"><value>методов</value></data>
+  <data name="Html_Files" xml:space="preserve"><value>файлов</value></data>
+  <data name="Html_Projects" xml:space="preserve"><value>проектов</value></data>
+  <data name="Html_Loader" xml:space="preserve"><value>загрузка</value></data>
+  <data name="Html_Families" xml:space="preserve"><value>семейств</value></data>
+  <data name="Html_CardFamilies" xml:space="preserve"><value>Семейств</value></data>
+  <data name="Html_CardLogical" xml:space="preserve"><value>Дубликатов</value></data>
+  <data name="Html_CardNew" xml:space="preserve"><value>Новых</value></data>
+  <data name="Html_CardBaseline" xml:space="preserve"><value>относительно baseline</value></data>
+  <data name="Html_CardProjects" xml:space="preserve"><value>Проектов</value></data>
+  <data name="Html_CardMethods" xml:space="preserve"><value>Методов</value></data>
+  <data name="Html_CardTime" xml:space="preserve"><value>Время</value></data>
+  <data name="Html_Exact" xml:space="preserve"><value>хеши равны (точное совпадение)</value></data>
+  <data name="Html_NoNormalized" xml:space="preserve"><value>(нет нормализованного вида)</value></data>
+  <data name="Html_NoSource" xml:space="preserve"><value>(исходный код недоступен)</value></data>
+  <data name="Html_SameHash" xml:space="preserve"><value>одинаковые хеши</value></data>
+  <data name="Html_More" xml:space="preserve"><value>ещё</value></data>
+  <data name="Html_Links" xml:space="preserve"><value>Связи</value></data>
+  <data name="Html_LinksAbout" xml:space="preserve"><value>подтверждённые пары и их сходство</value></data>
+  <data name="Html_Pair" xml:space="preserve"><value>Пара</value></data>
+  <data name="Html_Kind" xml:space="preserve"><value>Вид</value></data>
+  <data name="Html_Similarity" xml:space="preserve"><value>Схожесть</value></data>
+  <data name="Html_FragmentLines" xml:space="preserve"><value>Фрагменты (строки)</value></data>
+  <data name="Html_New" xml:space="preserve"><value>НОВОЕ</value></data>
+  <data name="Html_Priority" xml:space="preserve"><value>приоритет</value></data>
+  <data name="Html_FanIn" xml:space="preserve"><value>вызовов</value></data>
+  <data name="Html_Mixed" xml:space="preserve"><value>с тестами</value></data>
+  <data name="Html_Test" xml:space="preserve"><value>тесты</value></data>
+  <data name="Html_FailsBuild" xml:space="preserve"><value>блокирует сборку</value></data>
+  <data name="Html_Satellites" xml:space="preserve"><value>спутники (вне ядра)</value></data>
+  <data name="Html_Sets" xml:space="preserve"><value>Наборы копий</value></data>
+  <data name="Html_SetsMethods" xml:space="preserve"><value>в них методов</value></data>
+  <data name="Html_Of" xml:space="preserve"><value>из</value></data>
+  <data name="Html_LiteralsDiffer" xml:space="preserve"><value>различаются литералы</value></data>
+  <data name="Html_Place" xml:space="preserve"><value>место</value></data>
+  <data name="Html_PairSimilarity" xml:space="preserve"><value>Схожесть пары</value></data>
+  <data name="Html_Strongest" xml:space="preserve"><value>(сильнейшая связь ядра)</value></data>
+  <data name="Html_Original" xml:space="preserve"><value>Оригинал</value></data>
+  <data name="Html_Normalized" xml:space="preserve"><value>Нормализованный</value></data>
+  <data name="Html_NothingFound" xml:space="preserve"><value>Ничего не найдено</value></data>
+  <data name="Html_TopicMore" xml:space="preserve"><value>Об этих же типах ещё:</value></data>
+  <data name="Html_TopicTogether" xml:space="preserve"><value>Их выгоднее решать вместе.</value></data>
+  <data name="Html_Pairs" xml:space="preserve"><value>пар</value></data>
+  <data name="Html_Groups" xml:space="preserve"><value>групп</value></data>
+  <data name="Html_CanExtract" xml:space="preserve"><value>общий фрагмент можно вынести в</value></data>
+  <data name="Html_Generated" xml:space="preserve"><value>сгенерировано</value></data>
+  <data name="Html_Legend" xml:space="preserve"><value>Схожесть: S = структура, T = токены, C = покрытие, A = API (0…1). Нажмите на семейство, чтобы сравнить методы рядом.</value></data>
+  <data name="Location_Unknown" xml:space="preserve"><value>общий метод</value></data>
+  <data name="Ci_Failing" xml:space="preserve"><value>Из-за этих копий сборка не проходит</value></data>
+  <data name="Ci_Others" xml:space="preserve"><value>Не ошибка: похожих групп {0}, почти копий {1}, копий с дополнительным кодом {2}, общих фрагментов {3}. Подробно: duplens . (с тестами: --tests include).</value></data>
+  <data name="Ci_Passed" xml:space="preserve"><value>DupLens: проверка пройдена.</value></data>
+  <data name="Ci_Failed" xml:space="preserve"><value>DupLens: проверка не пройдена, групп копий: {0}. Вынесите общий код. Чтобы принять копии, выполните duplens ci baseline и закоммитьте файл.</value></data>
+</root>

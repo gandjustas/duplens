@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Scope_Both" xml:space="preserve"><value>production code and tests</value></data>
+  <data name="Scope_Tests" xml:space="preserve"><value>tests</value></data>
+  <data name="Scope_Main" xml:space="preserve"><value>production code</value></data>
+  <data name="T4_OllamaSlow" xml:space="preserve"><value>Ollama did not answer within the time budget of {0:0.##} min</value></data>
+  <data name="T4_Skipped" xml:space="preserve"><value>T4 is skipped. {0}.</value></data>
+  <data name="T4_NotChecked" xml:space="preserve"><value>not checked</value></data>
+  <data name="T4_FewCandidates" xml:space="preserve"><value>fewer than two candidates</value></data>
+  <data name="T4_NoMemory" xml:space="preserve"><value>T4 is skipped for part of the code. There is not enough memory to compare {0} methods.</value></data>
+  <data name="T4_NoMemoryReason" xml:space="preserve"><value>not enough memory for the comparison</value></data>
+  <data name="T4_BudgetSpent" xml:space="preserve"><value>the time budget of {0:0.##} min is spent</value></data>
+  <data name="T4_Progress" xml:space="preserve"><value> Vectors ready: {0} of {1}, the next run continues.</value></data>
+  <data name="T4_Partial" xml:space="preserve"><value>T4 is skipped for part of the code: {0}.{1} The budget is set by --semantic-minutes.</value></data>
+  <data name="T4_Failed" xml:space="preserve"><value>T4 failed while getting vectors. {0}</value></data>
+  <data name="T4_FailedReason" xml:space="preserve"><value>failure while getting vectors</value></data>
+  <data name="T4_Hint" xml:space="preserve"><value>semantically close code (T4); move the common logic to {0}</value></data>
+  <data name="T4_Lengths" xml:space="preserve"><value>The model returned vectors of different length.</value></data>
+  <data name="T4_BadAnswer" xml:space="preserve"><value>Invalid answer of the embedding model: an incomplete list, a non-numeric or a zero vector.</value></data>
+  <data name="Ollama_Status" xml:space="preserve"><value>Ollama is not available: status {0}</value></data>
+  <data name="Ollama_NoModel" xml:space="preserve"><value>Ollama has no model {0}</value></data>
+  <data name="Ollama_Unavailable" xml:space="preserve"><value>Ollama is not available: {0}</value></data>
+</root>

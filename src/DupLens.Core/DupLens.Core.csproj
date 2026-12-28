@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="System.IO.Hashing" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="DupLens.Tests.Unit" />
+    <InternalsVisibleTo Include="duplens" />
+  </ItemGroup>
+</Project>

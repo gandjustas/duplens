@@ -1,0 +1,332 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Settings of DupLens (duplens.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "lang": {
+      "description": "Language of the messages and reports: en | ru. Default: the language of the system",
+      "type": "string",
+      "enum": [
+        "en",
+        "ru"
+      ]
+    },
+    "profile": {
+      "description": "How similar changed copies must be: strict | default | lenient",
+      "type": "string",
+      "enum": [
+        "strict",
+        "default",
+        "lenient"
+      ],
+      "default": "default"
+    },
+    "loader": {
+      "description": "How to load the solution: auto | msbuild | buildalyzer",
+      "type": "string",
+      "enum": [
+        "auto",
+        "msbuild",
+        "buildalyzer"
+      ],
+      "default": "auto"
+    },
+    "tests": {
+      "description": "Test projects: exclude | separate (compared among themselves) | include (compared with everything)",
+      "type": "string",
+      "enum": [
+        "exclude",
+        "separate",
+        "include"
+      ],
+      "default": "exclude"
+    },
+    "exclude": {
+      "description": "File masks to skip, besides obj, bin and generated code",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "projects": {
+      "description": "Check only projects that match these masks (name or path)",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "minTokens": {
+      "description": "Skip methods shorter than this many tokens, unless they have enough statements",
+      "type": "integer",
+      "minimum": 1,
+      "default": 30
+    },
+    "minStatements": {
+      "description": "Number of statements that makes a short method worth checking",
+      "type": "integer",
+      "minimum": 1,
+      "default": 5
+    },
+    "semantic": {
+      "description": "Also search for code with the same meaning, with a local Ollama model",
+      "type": "boolean",
+      "default": false
+    },
+    "ollamaUrl": {
+      "description": "Address of Ollama",
+      "type": "string",
+      "default": "http://localhost:11434"
+    },
+    "model": {
+      "description": "Embedding model",
+      "type": "string",
+      "default": "qwen3-embedding:0.6b"
+    },
+    "dims": {
+      "description": "Length of the vectors",
+      "type": "integer",
+      "minimum": 1,
+      "default": 256
+    },
+    "embedScope": {
+      "description": "Methods for the semantic search: unclustered (without copies found already) | all",
+      "type": "string",
+      "enum": [
+        "unclustered",
+        "all"
+      ],
+      "default": "unclustered"
+    },
+    "semanticMinutes": {
+      "description": "Time limit of the semantic search in minutes, 0 = no limit",
+      "type": "integer",
+      "minimum": 0,
+      "default": 10
+    },
+    "format": {
+      "description": "Reports, separated by commas: text | console | html | json | sarif",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "text",
+          "console",
+          "html",
+          "json",
+          "sarif"
+        ]
+      },
+      "minItems": 1,
+      "default": [
+        "text",
+        "html",
+        "json"
+      ]
+    },
+    "jsonDetails": {
+      "description": "Add tokens and fingerprints of every method to the JSON report",
+      "type": "boolean",
+      "default": false
+    },
+    "informational": {
+      "description": "Findings that need no refactoring: summary (only counted) | full",
+      "type": "string",
+      "enum": [
+        "summary",
+        "full"
+      ],
+      "default": "summary"
+    },
+    "failOn": {
+      "description": "What gives exit code 1: none | actionable (new exact copies) | new (new or grown groups of similar code) | any",
+      "type": "string",
+      "enum": [
+        "none",
+        "actionable",
+        "new",
+        "any"
+      ],
+      "default": "none"
+    },
+    "baseline": {
+      "description": "Known copies to compare with: a file of duplens ci baseline or an earlier JSON report. duplens ci takes duplens.baseline.json next to the solution by default",
+      "type": "string"
+    },
+    "out": {
+      "description": "Folder for report files. Default: .duplens/report next to the solution",
+      "type": "string"
+    },
+    "index": {
+      "description": "Path of the index. Default: .duplens/index.db next to the solution",
+      "type": "string"
+    },
+    "noCache": {
+      "description": "Do not use the index",
+      "type": "boolean",
+      "default": false
+    },
+    "strictLoad": {
+      "description": "Exit code 2 when a part of the solution was not loaded",
+      "type": "boolean",
+      "default": false
+    },
+    "verbose": {
+      "description": "Show load diagnostics and details of errors",
+      "type": "boolean",
+      "default": false
+    },
+    "ci": {
+      "description": "Check for continuous integration: fails with code 1 on new exact copies in production code",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "failOn": {
+          "description": "What gives exit code 1: none | actionable (new exact copies) | new (new or grown groups of similar code) | any",
+          "type": "string",
+          "enum": [
+            "none",
+            "actionable",
+            "new",
+            "any"
+          ],
+          "default": "actionable"
+        },
+        "minTokens": {
+          "description": "A copy shorter than this many tokens does not fail the build",
+          "type": "integer",
+          "minimum": 1,
+          "default": 50
+        },
+        "minStatements": {
+          "description": "A copy with fewer statements does not fail the build",
+          "type": "integer",
+          "minimum": 1,
+          "default": 3
+        },
+        "baseline": {
+          "description": "Known copies to compare with: a file of duplens ci baseline or an earlier JSON report. duplens ci takes duplens.baseline.json next to the solution by default",
+          "type": "string",
+          "default": "duplens.baseline.json"
+        },
+        "format": {
+          "description": "Reports, separated by commas: text | console | html | json | sarif",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "text",
+              "console",
+              "html",
+              "json",
+              "sarif"
+            ]
+          },
+          "minItems": 1,
+          "default": [
+            "text",
+            "sarif"
+          ]
+        },
+        "strictLoad": {
+          "description": "Exit code 2 when a part of the solution was not loaded",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "detection": {
+      "description": "Fine tuning of single gates on top of the profile",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "structWeight": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "tokenWeight": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "apiWeight": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "t3TokenGate": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "t3StructGate": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "subsetContainmentGate": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "subsetTokenGate": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "shapeOnlyApiGate": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "t4CosGate": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "t4StructGate": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "t4ApiGate": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "t4MinStruct": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "cosCandidateGate": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fanInCap": {
+          "description": "A gate of the search, see docs/quality.md. By default it comes from the profile.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

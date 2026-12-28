@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Hint_Default" xml:space="preserve"><value>consider extracting {0}</value></data>
+  <data name="Kind_ExactT1" xml:space="preserve"><value>T1 exact copies</value></data>
+  <data name="Kind_RenamedT2" xml:space="preserve"><value>T2 renamed copies</value></data>
+  <data name="Kind_ParametricT2P" xml:space="preserve"><value>T2p copies with other literals</value></data>
+  <data name="Kind_GappedT3" xml:space="preserve"><value>T3 copies with changes</value></data>
+  <data name="Kind_SemanticT4" xml:space="preserve"><value>T4 semantically close</value></data>
+  <data name="Kind_ShapeOnly" xml:space="preserve"><value>same shape only</value></data>
+  <data name="Kind_BehaviorDivergent" xml:space="preserve"><value>different behavior</value></data>
+  <data name="Kind_GuardLike" xml:space="preserve"><value>argument checks</value></data>
+  <data name="Kind_SharedFile" xml:space="preserve"><value>shared file (Link)</value></data>
+  <data name="Kind_FrameworkTemplate" xml:space="preserve"><value>framework template</value></data>
+  <data name="Kind_WithSimilar" xml:space="preserve"><value>{0} and similar methods</value></data>
+  <data name="Reason_BehaviorDivergent" xml:space="preserve"><value>similar skeleton, but the operations differ, a common method would change the behavior</value></data>
+  <data name="Reason_ShapeOnly" xml:space="preserve"><value>same shape, different types and calls (DTO, mappers, CRUD), usually justified</value></data>
+  <data name="Reason_GuardLike" xml:space="preserve"><value>checks of arguments and null, expected similarity</value></data>
+  <data name="Reason_SharedFile" xml:space="preserve"><value>one source file linked into several projects, not duplication</value></data>
+  <data name="Reason_FrameworkTemplate" xml:space="preserve"><value>overrides of Initialize, Dispose, Equals and similar framework members</value></data>
+  <data name="Advice_TestsCopyProduction" xml:space="preserve"><value>the tests contain a copy of the production method and will not notice its changes</value></data>
+  <data name="Advice_TestIndependent" xml:space="preserve"><value>a test should check the production code with an independent implementation</value></data>
+  <data name="Advice_CopiedType" xml:space="preserve"><value>the type is copied as a whole (tokens: {0})</value></data>
+  <data name="Advice_TestCodeSame" xml:space="preserve"><value>the test code is identical</value></data>
+  <data name="Advice_DependencyCostly" xml:space="preserve"><value>a new reference between projects costs more than a short copy</value></data>
+  <data name="Advice_CoreSame" xml:space="preserve"><value>the code of the main members is identical</value></data>
+  <data name="Advice_CodeSame" xml:space="preserve"><value>the code is identical</value></data>
+  <data name="Advice_StatementsInRow" xml:space="preserve"><value>consecutive statements in common: {0}</value></data>
+  <data name="Advice_TestDataDiffers" xml:space="preserve"><value>the scenarios differ only in data, a common method or a parameterized test will do</value></data>
+  <data name="Advice_TestSkeleton" xml:space="preserve"><value>the scenarios share only the skeleton</value></data>
+  <data name="Advice_TooShort" xml:space="preserve"><value>the common code is shorter than {0} tokens</value></data>
+  <data name="Advice_OwnOperations" xml:space="preserve"><value>the code is the same but calls its own copies of the operations, unite them together</value></data>
+  <data name="Advice_TypesOrLiterals" xml:space="preserve"><value>the code is the same, types or literals differ</value></data>
+  <data name="Advice_OnlyLiterals" xml:space="preserve"><value>the copies differ only in literals</value></data>
+  <data name="Advice_FewNames" xml:space="preserve"><value>the copies differ in a few names</value></data>
+  <data name="Advice_FragmentInside" xml:space="preserve"><value>consecutive statements in common: {0}, the differences stay outside</value></data>
+  <data name="Advice_AlmostSame" xml:space="preserve"><value>the code is almost the same, names and calls differ</value></data>
+  <data name="Advice_SameOperations" xml:space="preserve"><value>the operations are the same, checks or notation differ</value></data>
+  <data name="Advice_OnlySkeleton" xml:space="preserve"><value>only the skeleton is common, the operations differ</value></data>
+  <data name="Keep_ExpectedResult" xml:space="preserve"><value>the expected result of every scenario</value></data>
+  <data name="Keep_Literals" xml:space="preserve"><value>values of literals</value></data>
+  <data name="Keep_Names" xml:space="preserve"><value>names {0}</value></data>
+  <data name="Keep_Calls" xml:space="preserve"><value>calls {0}</value></data>
+  <data name="Keep_Counterparts" xml:space="preserve"><value>operations of the same name from different types: {0}</value></data>
+  <data name="Keep_TestData" xml:space="preserve"><value>input data and expected results of the scenarios</value></data>
+  <data name="Keep_Checks" xml:space="preserve"><value>checks and the order of computation</value></data>
+  <data name="Hint_NearCopy" xml:space="preserve"><value>The code is almost the same but calls other operations. Check whether the difference can become a parameter.</value></data>
+  <data name="Hint_Mixed" xml:space="preserve"><value>Production code and a test are the same. Check whether an independent implementation is needed.</value></data>
+  <data name="Hint_Test" xml:space="preserve"><value>Compare how the data is prepared. Keep the checks of the scenarios separate.</value></data>
+  <data name="Hint_CopiedType" xml:space="preserve"><value>The type is copied to another project as a whole (tokens: {0}). Decide about the type, not about a single method.</value></data>
+  <data name="Hint_Extract" xml:space="preserve"><value>Structure, literals and resolved symbols are the same. Consider extracting a common method.</value></data>
+  <data name="Hint_Semantic" xml:space="preserve"><value>The vectors are close. Compare conditions, results and side effects.</value></data>
+  <data name="Hint_Parametric" xml:space="preserve"><value>Compare the literals and check whether they are convenient to pass as parameters.</value></data>
+  <data name="Hint_Gapped" xml:space="preserve"><value>Part of the code is the same. Check the differences inside and around the common fragment.</value></data>
+  <data name="Hint_Small" xml:space="preserve"><value>Check whether extracting a small or uneven fragment pays off.</value></data>
+  <data name="Hint_CallsDiffer" xml:space="preserve"><value>The calls differ ({0} / {1}). Check the results and side effects.</value></data>
+  <data name="Note_CopySets" xml:space="preserve"><value>Sets of copies inside: {0}. The conclusion is about the largest one, methods in it: {1}.</value></data>
+  <data name="Note_Satellites" xml:space="preserve"><value>Satellites: {0}. They are connected weaker and do not count in the verdict.</value></data>
+  <data name="Note_ExactInside" xml:space="preserve"><value>Exact copies inside the group: {0}. They can be extracted apart from the other members.</value></data>
+  <data name="Cost_NoDependency" xml:space="preserve"><value>The projects have no common dependency and the copy is short. A new reference between projects may cost more than the duplicate.</value></data>
+  <data name="Cost_ManyOperations" xml:space="preserve"><value>The code is the same but relies on project operations: {0} ({1}). Compare their contracts, access rights and transactions before uniting.</value></data>
+  <data name="Behavior_Atoms" xml:space="preserve"><value>the behavior differs: {0} → {1}</value></data>
+  <data name="Behavior_Structure" xml:space="preserve"><value>the behavior differs: structure of the statements</value></data>
+  <data name="Behavior_Added" xml:space="preserve"><value>a statement with an effect is added: {0}</value></data>
+  <data name="Hint_Divergent" xml:space="preserve"><value>similar skeleton, but {0}; a common method would change the semantics</value></data>
+  <data name="Hint_FrameworkTemplate" xml:space="preserve"><value>override of a framework template member (Initialize/Dispose/Equals…), an expected form, not duplication</value></data>
+  <data name="Hint_SharedFile" xml:space="preserve"><value>one shared file linked into several projects (Compile Include … Link), not duplication</value></data>
+  <data name="Hint_GuardLike" xml:space="preserve"><value>checks of arguments and null, expected similarity, usually not worth extracting</value></data>
+  <data name="Hint_ShapeOnly" xml:space="preserve"><value>same shape, different semantics (DTO, mapper, CRUD), usually justified, no need to unite</value></data>
+  <data name="Location_Private" xml:space="preserve"><value>a private method in {0}</value></data>
+  <data name="Location_Internal" xml:space="preserve"><value>an internal helper in {0}</value></data>
+  <data name="Location_Shared" xml:space="preserve"><value>a shared helper in {0} (common dependency)</value></data>
+  <data name="Location_Linked" xml:space="preserve"><value>existing shared source '{0}' (linked, already used by these projects)</value></data>
+  <data name="Location_NewProject" xml:space="preserve"><value>a new shared project (no common dependency)</value></data>
+  <data name="Warn_PairLimit" xml:space="preserve"><value>The T3 search is incomplete. The limit of {0} candidate pairs is exceeded, methods processed: {1} of {2}. Narrow the scope with --project or --exclude.</value></data>
+  <data name="Warn_GraphLimit" xml:space="preserve"><value>The T3 search is incomplete. The limit of {0} pairs is exceeded while walking the call graph.</value></data>
+  <data name="Warn_NoProjects" xml:space="preserve"><value>No project matches the filters, there is nothing to analyze.</value></data>
+  <data name="Semantic_NotConnected" xml:space="preserve"><value>T4 is not connected.</value></data>
+  <data name="Load_Fallback" xml:space="preserve"><value>MSBuildWorkspace did not load the solution ({0}). Buildalyzer is used instead.</value></data>
+  <data name="Load_NoCompilation" xml:space="preserve"><value>Could not get a compilation.</value></data>
+  <data name="Load_BuildalyzerFailed" xml:space="preserve"><value>Buildalyzer failed. {0}</value></data>
+  <data name="Load_BuildalyzerNoOptions" xml:space="preserve"><value>Buildalyzer did not get the compilation options.</value></data>
+  <data name="Load_Unresolved" xml:space="preserve"><value>Types or assemblies not found: {1}, for example: {0}. Run dotnet restore.</value></data>
+  <data name="Baseline_NotReport" xml:space="preserve"><value>A DupLens JSON report with families is required.</value></data>
+  <data name="Baseline_Newer" xml:space="preserve"><value>The baseline has format {0}, this version of DupLens reads formats up to {1}. Update DupLens or record the baseline again.</value></data>
+  <data name="Baseline_NoUnits" xml:space="preserve"><value>The baseline has no units.</value></data>
+  <data name="Baseline_BadReference" xml:space="preserve"><value>The baseline has an invalid reference to a method.</value></data>
+  <data name="Baseline_UnknownKind" xml:space="preserve"><value>Unknown category in the baseline.</value></data>
+  <data name="Baseline_BadFamily" xml:space="preserve"><value>Incomplete family in the baseline.</value></data>
+  <data name="Baseline_Missing" xml:space="preserve"><value>The baseline has no {0}.</value></data>
+  <data name="Path_NotFound" xml:space="preserve"><value>Path not found: {0}</value></data>
+  <data name="Path_NoSolution" xml:space="preserve"><value>No solution or project (.sln, .slnx, .slnf, .csproj) in {0}. Pass a path to one.</value></data>
+  <data name="Path_Several" xml:space="preserve"><value>Several solutions or projects in {0}: {1}. Pass the path to one of them.</value></data>
+  <data name="Path_BadFilter" xml:space="preserve"><value>The solution filter {0} is damaged: {1}</value></data>
+  <data name="Config_OneOf" xml:space="preserve"><value>{0} must be {1}, got '{2}'.</value></data>
+  <data name="Config_Empty" xml:space="preserve"><value>{0} must not be empty.</value></data>
+  <data name="Config_Positive" xml:space="preserve"><value>{0} must be positive, got {1}.</value></data>
+  <data name="Config_Range" xml:space="preserve"><value>{0} must be within {1}..{2}, got {3}.</value></data>
+  <data name="Baseline_Damaged" xml:space="preserve"><value>The baseline {0} is damaged: {1}</value></data>
+</root>

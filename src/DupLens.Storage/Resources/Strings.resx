@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Cache_Uncertain" xml:space="preserve"><value>The cached result is not used: only MSBuild knows where {0} leads</value></data>
+  <data name="Cache_NotUsed" xml:space="preserve"><value>The cache is not used: {0}</value></data>
+  <data name="Cache_Damaged" xml:space="preserve"><value>The cache is damaged and will be written again: {0}</value></data>
+  <data name="Cache_IncrementalFailed" xml:space="preserve"><value>The incremental analysis failed, the solution is analyzed as a whole: {0}</value></data>
+  <data name="Cache_IncompleteNotSaved" xml:space="preserve"><value>The result of an incomplete load is not saved: only MSBuild knows where {0} is</value></data>
+  <data name="Cache_ChangedNotSaved" xml:space="preserve"><value>The result is not saved in the cache: {0} changed during the analysis</value></data>
+  <data name="Cache_NotSaved" xml:space="preserve"><value>The result is not saved in the cache: {0}</value></data>
+  <data name="Cache_FromIncomplete" xml:space="preserve"><value>The result of an incomplete load is taken from the cache. If the cause is gone but the messages remain, clear the cache: duplens cache clear &lt;solution&gt;</value></data>
+  <data name="Cache_NextOpens" xml:space="preserve"><value>The next run will open the solution again: {0} changed during the analysis</value></data>
+  <data name="Cache_SourceOrProject" xml:space="preserve"><value>the source code or a project</value></data>
+  <data name="Cache_UnitsChecksum" xml:space="preserve"><value>the methods do not match the checksum</value></data>
+  <data name="Cache_ProjectsChecksum" xml:space="preserve"><value>the projects do not match the checksum</value></data>
+</root>

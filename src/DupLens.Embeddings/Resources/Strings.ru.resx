@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Scope_Both" xml:space="preserve"><value>основной код и тесты</value></data>
+  <data name="Scope_Tests" xml:space="preserve"><value>тесты</value></data>
+  <data name="Scope_Main" xml:space="preserve"><value>основной код</value></data>
+  <data name="T4_OllamaSlow" xml:space="preserve"><value>Ollama не ответила за бюджет времени {0:0.##} мин</value></data>
+  <data name="T4_Skipped" xml:space="preserve"><value>T4 пропущен. {0}.</value></data>
+  <data name="T4_NotChecked" xml:space="preserve"><value>не проверялось</value></data>
+  <data name="T4_FewCandidates" xml:space="preserve"><value>меньше двух кандидатов</value></data>
+  <data name="T4_NoMemory" xml:space="preserve"><value>T4 пропущен для части кода. Для сравнения {0} методов не хватает памяти.</value></data>
+  <data name="T4_NoMemoryReason" xml:space="preserve"><value>не хватает памяти для сравнения</value></data>
+  <data name="T4_BudgetSpent" xml:space="preserve"><value>исчерпан бюджет времени {0:0.##} мин</value></data>
+  <data name="T4_Progress" xml:space="preserve"><value> Векторов готово: {0} из {1}, повторный запуск продолжит расчёт.</value></data>
+  <data name="T4_Partial" xml:space="preserve"><value>T4 пропущен для части кода: {0}.{1} Бюджет задаёт --semantic-minutes.</value></data>
+  <data name="T4_Failed" xml:space="preserve"><value>Сбой T4 при получении векторов. {0}</value></data>
+  <data name="T4_FailedReason" xml:space="preserve"><value>сбой при получении векторов</value></data>
+  <data name="T4_Hint" xml:space="preserve"><value>семантически близкий код (T4); вынесите общую логику в {0}</value></data>
+  <data name="T4_Lengths" xml:space="preserve"><value>Модель вернула векторы разной длины.</value></data>
+  <data name="T4_BadAnswer" xml:space="preserve"><value>Некорректный ответ модели эмбеддингов: неполный список, нечисловой или нулевой вектор.</value></data>
+  <data name="Ollama_Status" xml:space="preserve"><value>Ollama недоступна: ответ {0}</value></data>
+  <data name="Ollama_NoModel" xml:space="preserve"><value>в Ollama нет модели {0}</value></data>
+  <data name="Ollama_Unavailable" xml:space="preserve"><value>Ollama недоступна: {0}</value></data>
+</root>
