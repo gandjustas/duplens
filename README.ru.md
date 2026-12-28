@@ -113,6 +113,8 @@ dotnet build DupLens.slnx -c Release
 dotnet test --solution DupLens.slnx -c Release
 ```
 
+Чтобы проверять каждый коммит инструментом, собранным из этих же исходников, включите хук репозитория: `git config core.hooksPath .githooks`.
+
 Как измеряется качество и чего DupLens не находит, описано на странице [Quality](docs/quality.md) (на английском).
 
 [Лицензия MIT](LICENSE.txt)

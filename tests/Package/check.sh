@@ -1,10 +1,16 @@
 #!/usr/bin/env bash
 # Installs the packed tool as a local one and tries it on a copy of SampleCorp with every settings file of examples/.
-# bash tests/Package/check.sh <folder with the package> <version>
+# bash tests/Package/check.sh <folder with the package>
 set -euo pipefail
 
 packages=$(cd "$1" && pwd)
-version=$2
+package=("$packages"/DupLens.*.nupkg)
+if [ "${#package[@]}" -ne 1 ] || [ ! -f "${package[0]}" ]; then
+  echo "One package is expected in $packages, found: ${package[*]}"
+  exit 1
+fi
+version=$(basename "${package[0]}" .nupkg)
+version=${version#DupLens.}
 root=$(cd "$(dirname "$0")/../.." && pwd)
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT

@@ -113,6 +113,8 @@ dotnet build DupLens.slnx -c Release
 dotnet test --solution DupLens.slnx -c Release
 ```
 
+To check every commit with DupLens built from these sources, turn on the hook of the repository: `git config core.hooksPath .githooks`.
+
 How the quality is measured, and what DupLens does not find, is described in [Quality](docs/quality.md).
 
 [MIT licence](LICENSE.txt)

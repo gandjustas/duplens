@@ -1,0 +1,7 @@
+#!/bin/sh
+# Checks the working folder for new copies with DupLens built from these sources. Turn on: git config core.hooksPath .githooks
+git diff --cached --quiet -- '*.cs' '*.csproj' '*.props' '*.targets' '*.slnx' 'duplens*.json' && exit 0
+dotnet run --project src/DupLens.Cli -c Release -- ci || {
+  echo 'The commit is stopped. To commit without the check: git commit --no-verify' >&2
+  exit 1
+}

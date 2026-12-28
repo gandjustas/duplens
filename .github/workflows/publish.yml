@@ -9,44 +9,36 @@ permissions:
   contents: read
 
 jobs:
-  publish:
+  version:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    environment: release
-    permissions:
-      id-token: write # a short-lived key instead of a stored one
-      contents: read
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
-
-      - name: Check the version
-        id: version
+      - name: Check that the tag matches the version
         run: |
           version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
           if [ "$GITHUB_REF" != "refs/tags/v$version" ]; then
             echo "::error::Run the workflow from the tag v$version, not from $GITHUB_REF"
             exit 1
           fi
-          echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Build
-        run: dotnet build DupLens.slnx -c Release -warnaserror
+  ci:
+    needs: version
+    uses: ./.github/workflows/ci.yml
 
-      - name: Test
-        run: dotnet test --solution DupLens.slnx -c Release --no-build
-
-      - name: Check DupLens with itself
-        run: dotnet run --project src/DupLens.Cli -c Release --no-build -- ci
-
-      - name: Pack
-        run: dotnet pack src/DupLens.Cli -c Release --no-build
-
-      - name: Check the example with the packed tool
-        run: bash tests/Package/check.sh artifacts ${{ steps.version.outputs.version }}
+  publish:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: release
+    permissions:
+      id-token: write # a short-lived key instead of a stored one
+    steps:
+      - name: Take the package that was checked
+        uses: actions/download-artifact@v8
+        with:
+          name: package
 
       - name: Log in to nuget.org
         id: login
@@ -55,4 +47,4 @@ jobs:
           user: ${{ secrets.NUGET_USER }} # the profile name, not an email
 
       - name: Push
-        run: dotnet nuget push artifacts/DupLens.${{ steps.version.outputs.version }}.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
+        run: dotnet nuget push "*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json
